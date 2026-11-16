@@ -20,14 +20,14 @@ public class UserController : ControllerBase
 
 
     [HttpGet]
-    public async Task<ActionResult<IList<UserDto>>> GetAllAsync()
+    public async Task<ActionResult<IList<UserResponse>>> GetAllAsync()
     {
         var users = await _userService.GetAllAsync();
         return users.Count == 0 ? NoContent() : Ok(users);
     }
 
     [HttpGet("{id:int}"), ActionName("GetByIdAsync")]
-    public async Task<ActionResult<UserDto>> GetByIdAsync([FromRoute] int id)
+    public async Task<ActionResult<UserResponse>> GetByIdAsync([FromRoute] int id)
     {
         try
         {

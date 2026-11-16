@@ -1,3 +1,4 @@
 <Solution>
+  <Project Path="ShoeRestorationProject.Tests/ShoeRestorationProject.Tests.csproj" />
   <Project Path="ShoeRestorationProject\ShoeRestorationProject.csproj" />
 </Solution>

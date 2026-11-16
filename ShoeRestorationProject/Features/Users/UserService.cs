@@ -3,7 +3,6 @@ using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Jwt;
 using ShoeRestorationProject.Features.Roles;
 using ShoeRestorationProject.Features.Users.DTO;
-using ShoeRestorationProject.Helpers;
 using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
 
@@ -28,18 +27,18 @@ public class UserService
         _roleService = roleService;
     }
 
-    public async Task<IList<UserDto>> GetAllAsync()
+    public async Task<IList<UserResponse>> GetAllAsync()
     {
         var users = await _userRepository.GetAllAsync(x=>x.Role);
-        return [.. users.Select(x => _mapper.Map<UserDto>(x))];
+        return [.. users.Select(x => _mapper.Map<UserResponse>(x))];
     }
 
-    public async Task<UserDto> GetByIdAsync(int id)
+    public async Task<UserResponse> GetByIdAsync(int id)
     {
         var user = await _userRepository.GetByPropertyAsync(x=> x.Id == id, x=> x.Role) ??
             throw new NotFoundException("User not found");
 
-        var userDto = _mapper.Map<UserDto>(user);
+        var userDto = _mapper.Map<UserResponse>(user);
         
         return userDto;
     }

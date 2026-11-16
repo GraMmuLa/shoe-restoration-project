@@ -1,7 +1,6 @@
 using MapsterMapper;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SkinTypes.DTO;
-using ShoeRestorationProject.Helpers;
 using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
 

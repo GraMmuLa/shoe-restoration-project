@@ -1,4 +1,4 @@
-﻿namespace ShoeRestorationProject.Helpers
+﻿namespace ShoeRestorationProject.Repositories
 {
     public interface IUnitOfWork
     {

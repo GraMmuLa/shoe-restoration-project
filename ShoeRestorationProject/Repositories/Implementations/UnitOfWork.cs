@@ -1,7 +1,7 @@
 ﻿using System.Transactions;
 using ShoeRestorationProject.Context;
 
-namespace ShoeRestorationProject.Helpers.Implementations
+namespace ShoeRestorationProject.Repositories.Implementations
 {
     public class UnitOfWork(AppDbContext context,
         ILogger<UnitOfWork> logger) : IUnitOfWork
