@@ -9,7 +9,7 @@ namespace ShoeRestorationProject.Features.Brands;
 public class BrandService(
     IRepository<Brand, int> repository,
     IUnitOfWork unitOfWork,
-    IMapper mapper)
+    IMapper mapper) : IBrandService
 {
     public async Task<BrandResponse> AddAsync(BrandRequest entity)
     {
@@ -26,6 +26,9 @@ public class BrandService(
     {
         var brand = await repository.GetByPropertyAsync(x => x.Id == id)
                     ?? throw new NotFoundException("Brand is not found");
+        
+        if(await repository.ExistsByPropertyAsync(x=>x.Name == brandRequest.Name && x.Id != brand.Id))
+            throw new UniqueObjectException("Brand with this name already exists");
 
         mapper.Map(brandRequest, brand);
 
