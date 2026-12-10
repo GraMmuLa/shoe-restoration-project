@@ -1,20 +1,29 @@
 using Microsoft.Extensions.Logging;
 using Moq;
+using ShoeRestorationProject.Features.Brands;
+using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Tests.Mocks.Services;
 
-namespace ShoeRestorationProject.Tests.Features.Brands.BrandController;
+namespace ShoeRestorationProject.Tests.Features.Brands.BrandControllerTests;
 
 public partial class BrandControllerTests
 {
     private readonly MockBrandService _mockBrandService;
-    private readonly ShoeRestorationProject.Features.Brands.BrandController _brandController;
-    private readonly Mock<ILogger> _logger;
+    private readonly BrandController _brandController;
 
     public BrandControllerTests()
     {
         _mockBrandService = new MockBrandService();
-        _logger = new Mock<ILogger>();
-        _brandController = new ShoeRestorationProject.Features.Brands.BrandController(_mockBrandService.Object,
-            _logger.Object);
+        var logger = new Mock<ILogger<BrandController>>();
+        _brandController = new BrandController(_mockBrandService.Object,
+            logger.Object);
+    }
+
+    private static BrandResponse CreateTestBrandResponse()
+    {
+        return new BrandResponse(1, "TestBrand", "Test Description",
+            new CountryResponse(1, "TestCountry", "TC"));
     }
 }

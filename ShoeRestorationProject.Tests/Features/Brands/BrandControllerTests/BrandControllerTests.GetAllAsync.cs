@@ -1,13 +1,15 @@
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
 
-namespace ShoeRestorationProject.Tests.Features.Brands.BrandController;
+namespace ShoeRestorationProject.Tests.Features.Brands.BrandControllerTests;
 
 public partial class BrandControllerTests
 {
-    [Fact(DisplayName = "GetAllAsync returns IList<BrandResponse> with data if brands exist")]
+    [Fact(DisplayName = "GetAllAsync - returns OkObjectResult with IList<BrandResponse> with data if brands exist")]
     [Trait("Category", "BrandController Tests")]
-    public async Task GetAllAsync_NotEmptyList_ReturnsIListBrandResponse()
+    public async Task GetAllAsync_NotEmptyList_OkObjectResult()
     {
         IList<BrandResponse> brands = new List<BrandResponse>()
         {
@@ -18,11 +20,36 @@ public partial class BrandControllerTests
             new BrandResponse(3, "Brand 3", "Brand 3 description",
                 new CountryResponse(1, "Country 1", "CO")),
         };
-        
+
         _mockBrandService.SetupGetAllAsync(brands);
-        
-        var actualResult = 
-        
-        Assert.
+
+        var response = Assert.IsType<OkObjectResult>((await _brandController.GetAllAsync()).Result);
+        var actualResult = Assert.IsType<IList<BrandResponse>>(response.Value, exactMatch: false);
+
+        Assert.Equal(brands, actualResult);
+    }
+
+    [Fact(DisplayName = "GetAllAsync - returns NoContentResult if no brand found")]
+    [Trait("Category", "BrandController Tests")]
+    public async Task GetAllAsync_EmptyList_NoContentResult()
+    {
+        IList<BrandResponse> brands = new List<BrandResponse>();
+
+        _mockBrandService.SetupGetAllAsync(brands);
+
+        var response = Assert.IsType<NoContentResult>((await _brandController.GetAllAsync()).Result);
+
+        Assert.Equal(StatusCodes.Status204NoContent, response.StatusCode);
+    }
+
+    [Fact(DisplayName = "GetAllAsync - returns StatusCode(500) if service throws unexpected exception")]
+    [Trait("Category", "BrandController Tests")]
+    public async Task GetAllAsync_Exception_StatusCode500()
+    {
+        _mockBrandService.SetupGetAllAsyncThrowsException();
+
+        var response = Assert.IsType<ObjectResult>((await _brandController.GetAllAsync()).Result);
+
+        Assert.Equal(StatusCodes.Status500InternalServerError, response.StatusCode);
     }
 }

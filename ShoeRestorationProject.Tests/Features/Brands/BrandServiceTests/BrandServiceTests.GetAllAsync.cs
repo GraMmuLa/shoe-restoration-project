@@ -1,11 +1,11 @@
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Models;
 
-namespace ShoeRestorationProject.Tests.Features.Brands.BrandService;
+namespace ShoeRestorationProject.Tests.Features.Brands.BrandServiceTests;
 
 public partial class BrandServiceTests
 {
-    [Fact(DisplayName = "GetAllAsync returns IList<BrandResponse> with data")]
+    [Fact(DisplayName = "GetAllAsync - returns IList<BrandResponse> with data")]
     [Trait("Category", "BrandService Tests")]
     public async Task GetAll_NotEmptyCollection_ReturnsAllBrands()
     {
@@ -25,7 +25,7 @@ public partial class BrandServiceTests
         Assert.Equal(expectedResult, actualResult);
     }
     
-    [Fact(DisplayName = "GetAllAsync returns empty IList<BrandResponse>")]
+    [Fact(DisplayName = "GetAllAsync - returns empty IList<BrandResponse>")]
     [Trait("Category", "BrandService Tests")]
     public async Task GetAll_EmptyCollection_ReturnsEmptyCollection()
     {

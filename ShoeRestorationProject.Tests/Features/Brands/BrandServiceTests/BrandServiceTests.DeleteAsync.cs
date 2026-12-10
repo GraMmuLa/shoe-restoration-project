@@ -2,11 +2,11 @@ using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Models;
 
-namespace ShoeRestorationProject.Tests.Features.Brands.BrandService;
+namespace ShoeRestorationProject.Tests.Features.Brands.BrandServiceTests;
 
 public partial class BrandServiceTests
 {
-    [Fact(DisplayName = "DeleteAsync returns BrandResponse if brandId is valid")]
+    [Fact(DisplayName = "DeleteAsync - returns BrandResponse if brandId is valid")]
     [Trait("Category", "BrandService Tests")]
     public async Task DeleteAsync_ValidId_ReturnsBrandResponse()
     {
@@ -23,7 +23,7 @@ public partial class BrandServiceTests
         Assert.Equal(expectedResult, actualResult);
     }
 
-    [Fact(DisplayName = "DeleteAsync throws NotFoundException if brandId is invalid")]
+    [Fact(DisplayName = "DeleteAsync - throws NotFoundException if brandId is invalid")]
     [Trait("Category", "BrandService Tests")]
     public async Task DeleteAsync_InvalidId_ThrowsNotFoundException()
     {
@@ -37,7 +37,7 @@ public partial class BrandServiceTests
         await Assert.ThrowsAsync<NotFoundException>(() => _brandService.DeleteAsync(brandId));
     }
 
-    [Fact(DisplayName = "DeleteAsync returns BrandResponse if BrandRequest is valid")]
+    [Fact(DisplayName = "DeleteAsync - returns BrandResponse if BrandRequest is valid")]
     [Trait("Category", "BrandService Tests")]
     public async Task DeleteAsync_BrandNotExists_ReturnBrandResponse()
     {
@@ -56,7 +56,7 @@ public partial class BrandServiceTests
         Assert.Equal(expectedResult, actualResult);
     }
 
-    [Fact(DisplayName = "DeleteAsync throws NotFoundException if BrandRequest is invalid")]
+    [Fact(DisplayName = "DeleteAsync - throws NotFoundException if BrandRequest is invalid")]
     [Trait("Category", "BrandService Tests")]
     public async Task DeleteAsync_BrandAlreadyExists_ThrowsNotFoundException()
     {

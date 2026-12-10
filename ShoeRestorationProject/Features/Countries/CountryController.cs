@@ -1,12 +1,13 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Features.Countries.CountryService;
 using ShoeRestorationProject.Features.Countries.DTO;
 
 namespace ShoeRestorationProject.Features.Countries;
 
 [ApiController]
 [Route("api/countries")]
-public class CountryController(CountryService service, ILogger<CountryController> logger) : ControllerBase
+public class CountryController(ICountryService service, ILogger<CountryController> logger) : ControllerBase
 {
     /// <summary>Retrieves all country.</summary>
     /// <remarks>Returns every country currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

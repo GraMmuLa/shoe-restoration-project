@@ -51,6 +51,12 @@ public class MockRepository<TModel, TId> where TModel : class
             .ReturnsAsync(returnValue);
     }
 
+    public void SetupAddAsyncThrows()
+    {
+        _mockBrandRepository.Setup(repo => repo.AddAsync(It.IsAny<TModel>()))
+            .ThrowsAsync( new Exception());
+    }
+
     public void SetupDelete(TModel returnValue)
     {
         _mockBrandRepository

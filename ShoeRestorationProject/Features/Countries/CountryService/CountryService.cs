@@ -1,12 +1,13 @@
 using MapsterMapper;
 using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Features.Countries.DTO;
 using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
-using ShoeRestorationProject.Features.Countries.DTO;
 
-namespace ShoeRestorationProject.Features.Countries;
+namespace ShoeRestorationProject.Features.Countries.CountryService;
 
-public class CountryService(IRepository<Country, int> repository, IUnitOfWork unitOfWork, IMapper mapper)
+public class CountryService(IRepository<Country, int> repository,
+    IUnitOfWork unitOfWork, IMapper mapper) : ICountryService
 {
     public async Task<CountryResponse> AddAsync(CountryRequest entity)
     {

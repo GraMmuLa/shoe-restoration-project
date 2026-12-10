@@ -1,7 +1,7 @@
 using Mapster;
 using MapsterMapper;
 
-namespace ShoeRestorationProject.Tests.TestMapper;
+namespace ShoeRestorationProject.Tests.Helpers.TestMapper;
 
 public static class TestMapper
 {

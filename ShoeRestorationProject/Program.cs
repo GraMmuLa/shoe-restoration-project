@@ -8,10 +8,11 @@ using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
 using ShoeRestorationProject.Context;
-using ShoeRestorationProject.Features.Brands;
+using ShoeRestorationProject.Features.Authentication;
+using ShoeRestorationProject.Features.Brands.BrandService;
 using ShoeRestorationProject.Features.Colors;
 using ShoeRestorationProject.Features.Conditions;
-using ShoeRestorationProject.Features.Countries;
+using ShoeRestorationProject.Features.Countries.CountryService;
 using ShoeRestorationProject.Features.Jwt;
 using ShoeRestorationProject.Features.MeasurementMetrics;
 using ShoeRestorationProject.Features.MeasurementProperties;
@@ -46,7 +47,9 @@ builder.Host.UseSerilog();
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 
 builder.Services.AddDbContext<AppDbContext>(options =>
-    options.UseSqlServer(connectionString));
+    options.UseSqlServer(
+        connectionString,
+        sql => sql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
 
 #region Adding Repositories
 
@@ -60,10 +63,10 @@ builder.Services.AddMapster();
 
 #region Adding Services
 
-builder.Services.AddScoped<BrandService>();
+builder.Services.AddScoped<IBrandService, BrandService>();
 builder.Services.AddScoped<ColorService>();
 builder.Services.AddScoped<ConditionService>();
-builder.Services.AddScoped<CountryService>();
+builder.Services.AddScoped<ICountryService, CountryService>();
 builder.Services.AddScoped<MeasurementMetricService>();
 builder.Services.AddScoped<MeasurementPropertyService>();
 builder.Services.AddScoped<ShoeMeasurementService>();
@@ -75,6 +78,7 @@ builder.Services.AddScoped<SizeService>();
 builder.Services.AddScoped<SkinTypeService>();
 builder.Services.AddScoped<RoleService>();
 builder.Services.AddScoped<UserService>();
+builder.Services.AddScoped<AuthenticationService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 
@@ -83,15 +87,14 @@ builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 #region Adding Helpers
 
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
-
 #endregion
 
 builder.Services.AddOptions<JwtOptions>().BindConfiguration(JwtOptions.Section)
-    .Validate((options =>
+    .Validate(options =>
             !string.IsNullOrWhiteSpace(options.Issuer) &&
             !string.IsNullOrWhiteSpace(options.Audience) &&
             !string.IsNullOrWhiteSpace(options.SecretKey) &&
-            options.ExpirationMinutes > 0), "Invalid Jwt Configuration"
+            options.ExpirationMinutes > 0, "Invalid Jwt Configuration"
         ).ValidateOnStart();
 
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -106,12 +109,12 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
         ValidIssuer = builder.Configuration["Jwt:Issuer"],
         ValidAudience = builder.Configuration["Jwt:Audience"],
-        
+
         RoleClaimType = ClaimTypes.Role,
 
         IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(builder.Configuration["Jwt:SecretKey"]!))
     };
-    
+
     options.Events = new JwtBearerEvents
     {
         OnMessageReceived = context =>
@@ -143,6 +146,7 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/", () => Results.Redirect("scalar"));
 app.MapControllers();
+
 try
 {
     Log.Information("Application starting");

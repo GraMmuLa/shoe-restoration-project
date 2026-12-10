@@ -1,6 +1,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Features.Brands.BrandService;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Roles;
 
@@ -8,7 +10,7 @@ namespace ShoeRestorationProject.Features.Brands
 {
     [ApiController]
     [Route("api/brands")]
-    public class BrandController(BrandService service,
+    public class BrandController(IBrandService service,
         ILogger<BrandController> logger) : ControllerBase
     {
         /// <summary>
@@ -38,7 +40,10 @@ namespace ShoeRestorationProject.Features.Brands
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in GET /api/brand");
-                return StatusCode(500, "Internal server error.");
+                return Problem(
+                    statusCode: StatusCodes.Status500InternalServerError,
+                    title: ex.Message
+                );
             }
         }
 
@@ -66,14 +71,7 @@ namespace ShoeRestorationProject.Features.Brands
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "GET /api/brands/{Id} - brand not found", id);
-                return Problem(
-                    statusCode: StatusCodes.Status404NotFound,
-                    title: ex.Message);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Error in GET /api/brands/{Id}", id);
-                return StatusCode(500, "Internal server error.");
+                return NotFound();
             }
         }
 
@@ -103,14 +101,12 @@ namespace ShoeRestorationProject.Features.Brands
             catch (UniqueObjectException ex)
             {
                 logger.LogWarning(ex, "POST /api/brands - brand is already exists");
-                return Problem(
-                    statusCode: StatusCodes.Status409Conflict,
-                    title: ex.Message);
+                return Conflict(ex.Message);
             }
-            catch (Exception ex)
+            catch (BadRequestException ex)
             {
-                logger.LogError(ex, "Error in POST /api/brands");
-                return BadRequest();
+                logger.LogWarning(ex, "POST /api/brands - bad request");
+                return BadRequest(ex.Message);
             }
         }
 
@@ -141,14 +137,12 @@ namespace ShoeRestorationProject.Features.Brands
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "PUT /api/brands - brand not found");
-                return Problem(
-                    statusCode: StatusCodes.Status404NotFound,
-                    title: ex.Message);
+                return NotFound();
             }
-            catch (Exception ex)
+            catch (UniqueObjectException ex)
             {
-                logger.LogError(ex, "Error in PUT /api/brands");
-                return BadRequest();
+                logger.LogWarning(ex, "PUT /api/brands - brand with this name already exists");
+                return BadRequest(ex.Message);
             }
         }
 
@@ -161,10 +155,8 @@ namespace ShoeRestorationProject.Features.Brands
         /// <returns>An empty success response when the brand is deleted.</returns>
         /// <response code="200">The brand was deleted successfully.</response>
         /// <response code="404">No brand exists with the specified identifier.</response>
-        /// <response code="400">The brand could not be deleted.</response>
         [ProducesResponseType(200)]
         [ProducesResponseType(404)]
-        [ProducesResponseType(400)]
         [Authorize(Roles = AppRoles.Admin)]
         [HttpDelete("{id:int}")]
         public async Task<ActionResult> DeleteAsync(int id)
@@ -180,14 +172,7 @@ namespace ShoeRestorationProject.Features.Brands
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "DELETE /api/brands/{Id} - brand not found", id);
-                return Problem(
-                    title: ex.Message,
-                    statusCode: StatusCodes.Status404NotFound);
-            }
-            catch (Exception ex)
-            {
-                logger.LogError(ex, "Error in DELETE /api/brands/{Id}", id);
-                return BadRequest();
+                return NotFound();
             }
         }
     }

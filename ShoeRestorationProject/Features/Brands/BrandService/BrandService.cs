@@ -1,13 +1,16 @@
 using MapsterMapper;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Features.Countries.CountryService;
 using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
-using ShoeRestorationProject.Features.Brands.DTO;
 
-namespace ShoeRestorationProject.Features.Brands;
+namespace ShoeRestorationProject.Features.Brands.BrandService;
 
 public class BrandService(
     IRepository<Brand, int> repository,
+    ICountryService countryService,
     IUnitOfWork unitOfWork,
     IMapper mapper) : IBrandService
 {
@@ -16,10 +19,18 @@ public class BrandService(
         if (await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
             throw new UniqueObjectException("Brand already exists");
 
-        var brand = await unitOfWork.ExecuteAsync(() =>
-            repository.AddAsync(mapper.Map<Brand>(entity)));
-
-        return await GetByIdAsync(brand.Id);
+        try
+        {
+            _ = await countryService.GetByIdAsync(entity.CountryId);
+            
+            var brand = await unitOfWork.ExecuteAsync(() =>
+                repository.AddAsync(mapper.Map<Brand>(entity)));
+            return await GetByIdAsync(brand.Id);
+        }
+        catch (NotFoundException)
+        {
+            throw new BadRequestException("Country id not found or not provided");
+        }
     }
 
     public async Task<BrandResponse> UpdateAsync(int id, BrandRequest brandRequest)

@@ -1,6 +1,6 @@
 namespace ShoeRestorationProject.Tests.Features.Countries.CountryServiceTests;
 
-public class CountryServiceTests
+public partial class CountryServiceTests
 {
-    
+    //private readonly 
 }
