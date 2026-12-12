@@ -1,8 +1,8 @@
 using System.Linq.Expressions;
 using Microsoft.EntityFrameworkCore;
-using ShoeRestorationProject.Context;
+using ShoeRestorationProject.Infrastructure.Persistence;
 
-namespace ShoeRestorationProject.Repositories.Implementations;
+namespace ShoeRestorationProject.Infrastructure.Repositories.Implementations;
 
 public class Repository<T, TKey> : IRepository<T, TKey> where T : class
 {

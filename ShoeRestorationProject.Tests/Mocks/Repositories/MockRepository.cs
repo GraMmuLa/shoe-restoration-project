@@ -1,6 +1,6 @@
 using System.Linq.Expressions;
 using Moq;
-using ShoeRestorationProject.Repositories;
+using ShoeRestorationProject.Infrastructure.Repositories;
 
 namespace ShoeRestorationProject.Tests.Mocks.Repositories;
 

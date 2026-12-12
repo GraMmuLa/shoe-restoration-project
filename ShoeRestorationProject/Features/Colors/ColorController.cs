@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Features.Colors.Service;
 
 namespace ShoeRestorationProject.Features.Colors;
 
 [ApiController]
 [Route("api/colors")]
-public class ColorController(ColorService service, ILogger<ColorController> logger) : ControllerBase
+public class ColorController(IColorService service, ILogger<ColorController> logger) : ControllerBase
 {
     /// <summary>Retrieves all colors.</summary>
     /// <remarks>Returns every color currently available.

@@ -4,6 +4,7 @@ using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Jwt;
 using ShoeRestorationProject.Features.Users.DTO;
+using ShoeRestorationProject.Features.Users.Service;
 
 namespace ShoeRestorationProject.Features.Users;
 
@@ -11,9 +12,9 @@ namespace ShoeRestorationProject.Features.Users;
 [Route("/api/users")]
 public class UserController : ControllerBase
 {
-    private readonly UserService _userService;
+    private readonly IUserService _userService;
 
-    public UserController(UserService userService)
+    public UserController(IUserService userService)
     {
         _userService = userService;
     }
@@ -43,4 +44,5 @@ public class UserController : ControllerBase
             return StatusCode(StatusCodes.Status500InternalServerError, e.Message);
         }
     }
+    //TODO
 }

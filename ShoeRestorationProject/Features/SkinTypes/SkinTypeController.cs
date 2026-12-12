@@ -1,12 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SkinTypes.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.SkinTypes.Service;
 
 namespace ShoeRestorationProject.Features.SkinTypes
 {
     [ApiController]
     [Route("api/skin-types")]
-    public class SkinTypeController(SkinTypeService service, ILogger<SkinTypeController> logger) : ControllerBase
+    public class SkinTypeController(ISkinTypeService service,
+        ILogger<SkinTypeController> logger) : ControllerBase
     {
         /// <summary>Retrieves all skin-type.</summary>
         /// <remarks>Returns every skin-type currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

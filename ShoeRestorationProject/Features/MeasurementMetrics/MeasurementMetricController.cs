@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.MeasurementMetrics.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.MeasurementMetrics.Service;
 
 namespace ShoeRestorationProject.Features.MeasurementMetrics;
 
 [ApiController]
 [Route("api/measurement-metrics")]
-public class MeasurementMetricController(MeasurementMetricService service, ILogger<MeasurementMetricController> logger)
+public class MeasurementMetricController(IMeasurementMetricService service, ILogger<MeasurementMetricController> logger)
     : ControllerBase
 {
     /// <summary>Retrieves all measurement metrics.</summary>

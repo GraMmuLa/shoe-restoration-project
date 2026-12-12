@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Conditions.DTO;
+using ShoeRestorationProject.Features.Conditions.Service;
 
 namespace ShoeRestorationProject.Features.Conditions;
 
 [ApiController]
 [Route("api/conditions")]
-public class ConditionController(ConditionService service, ILogger<ConditionController> logger) : ControllerBase
+public class ConditionController(IConditionService service, ILogger<ConditionController> logger) : ControllerBase
 {
     /// <summary>Retrieves all condition.</summary>
     /// <remarks>Returns every condition currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

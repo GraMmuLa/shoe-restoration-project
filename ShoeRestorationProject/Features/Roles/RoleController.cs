@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.Roles.DTO;
+using ShoeRestorationProject.Features.Roles.Service;
 
 namespace ShoeRestorationProject.Features.Roles;
 
@@ -7,9 +10,9 @@ namespace ShoeRestorationProject.Features.Roles;
 [Route("/api/roles")]
 public class RoleController : ControllerBase
 {
-    private readonly RoleService _roleService;
+    private readonly IRoleService _roleService;
 
-    public RoleController(RoleService roleService)
+    public RoleController(IRoleService roleService)
     {
         _roleService = roleService;
     }

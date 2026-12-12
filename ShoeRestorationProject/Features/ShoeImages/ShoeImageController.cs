@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.ShoeImages.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.ShoeImages.Service;
 
 namespace ShoeRestorationProject.Features.ShoeImages;
 
 [ApiController]
 [Route("api/shoe-images")]
-public class ShoeImageController(ShoeImageService service, ILogger<ShoeImageController> logger) : ControllerBase
+public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageController> logger) : ControllerBase
 {
     /// <summary>Retrieves all shoe-image.</summary>
     /// <remarks>Returns every shoe-image currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

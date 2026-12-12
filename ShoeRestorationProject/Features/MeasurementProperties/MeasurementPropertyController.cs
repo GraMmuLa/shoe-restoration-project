@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.MeasurementProperties.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.MeasurementProperties.Service;
 
 namespace ShoeRestorationProject.Features.MeasurementProperties;
 
 [ApiController]
 [Route("api/measurement-properties")]
 public class MeasurementPropertyController(
-    MeasurementPropertyService service,
+    IMeasurementPropertyService service,
     ILogger<MeasurementPropertyController> logger) : ControllerBase
 {
     /// <summary>Retrieves all measurement property.</summary>

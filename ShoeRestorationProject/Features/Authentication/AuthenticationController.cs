@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Authentication.DTO;
+using ShoeRestorationProject.Features.Authentication.Service;
 using ShoeRestorationProject.Features.Users;
 
 namespace ShoeRestorationProject.Features.Authentication;
@@ -9,9 +10,9 @@ namespace ShoeRestorationProject.Features.Authentication;
 [Route("/api/auth")]
 public class AuthenticationController : ControllerBase
 {
-    private readonly AuthenticationService _authenticationService;
+    private readonly IAuthenticationService _authenticationService;
 
-    public AuthenticationController(AuthenticationService authenticationService)
+    public AuthenticationController(IAuthenticationService authenticationService)
     {
         _authenticationService = authenticationService;
     }

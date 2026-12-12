@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Sizes.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.Sizes.Service;
 
 namespace ShoeRestorationProject.Features.Sizes
 {
     [ApiController]
     [Route("api/sizes")]
-    public class SizeController(SizeService service, ILogger<SizeController> logger) : ControllerBase
+    public class SizeController(ISizeService service, ILogger<SizeController> logger) : ControllerBase
     {
         /// <summary>Retrieves all sizes.</summary>
         /// <remarks>Returns every size currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

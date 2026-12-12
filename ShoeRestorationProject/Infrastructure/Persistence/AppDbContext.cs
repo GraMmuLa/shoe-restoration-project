@@ -1,8 +1,8 @@
 ﻿using System.Reflection;
 using Microsoft.EntityFrameworkCore;
-using ShoeRestorationProject.Models;
+using ShoeRestorationProject.Domain.Models;
 
-namespace ShoeRestorationProject.Context;
+namespace ShoeRestorationProject.Infrastructure.Persistence;
 
 public class AppDbContext : DbContext
 {

@@ -1,7 +1,4 @@
-﻿using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
-
-namespace ShoeRestorationProject.Models;
+﻿namespace ShoeRestorationProject.Domain.Models;
 
 public class MeasurementMetric
 {

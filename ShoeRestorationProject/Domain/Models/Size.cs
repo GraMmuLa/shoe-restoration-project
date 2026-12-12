@@ -1,7 +1,8 @@
 ﻿using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
+using ShoeRestorationProject.Domain.Models;
 
-namespace ShoeRestorationProject.Models;
+namespace ShoeRestorationProject.Domain.Models;
 
 [Table("Sizes")]
 public class Size

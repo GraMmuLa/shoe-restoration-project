@@ -1,9 +1,8 @@
 using Moq;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
-using ShoeRestorationProject.Features.Brands;
-using ShoeRestorationProject.Features.Brands.BrandService;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Features.Brands.Service;
 using ShoeRestorationProject.Tests.Helpers.Abstractions;
 
 namespace ShoeRestorationProject.Tests.Mocks.Services;

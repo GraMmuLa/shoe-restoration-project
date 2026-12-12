@@ -1,6 +1,6 @@
 using System.ComponentModel;
+using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Colors.DTO;
-using ShoeRestorationProject.Models;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.ColorServiceTests;
 

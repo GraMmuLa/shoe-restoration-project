@@ -1,5 +1,4 @@
-using Azure.Identity;
-using ShoeRestorationProject.Features.Roles;
+using ShoeRestorationProject.Features.Roles.DTO;
 
 namespace ShoeRestorationProject.Features.Users.DTO;
 

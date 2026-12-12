@@ -1,5 +1,5 @@
+using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Brands.DTO;
-using ShoeRestorationProject.Models;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.BrandServiceTests;
 

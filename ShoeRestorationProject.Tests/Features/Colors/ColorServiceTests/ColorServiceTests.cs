@@ -1,6 +1,6 @@
 using MapsterMapper;
-using ShoeRestorationProject.Features.Colors;
-using ShoeRestorationProject.Models;
+using ShoeRestorationProject.Domain.Models;
+using ShoeRestorationProject.Features.Colors.Service;
 using ShoeRestorationProject.Tests.Helpers.TestMapper;
 using ShoeRestorationProject.Tests.Mocks;
 using ShoeRestorationProject.Tests.Mocks.Repositories;

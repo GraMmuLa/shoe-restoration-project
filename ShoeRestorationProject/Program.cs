@@ -7,26 +7,29 @@ using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
-using ShoeRestorationProject.Context;
-using ShoeRestorationProject.Features.Authentication;
-using ShoeRestorationProject.Features.Brands.BrandService;
-using ShoeRestorationProject.Features.Colors;
-using ShoeRestorationProject.Features.Conditions;
-using ShoeRestorationProject.Features.Countries.CountryService;
+using ShoeRestorationProject.Features.Countries.Service;
 using ShoeRestorationProject.Features.Jwt;
-using ShoeRestorationProject.Features.MeasurementMetrics;
-using ShoeRestorationProject.Features.MeasurementProperties;
-using ShoeRestorationProject.Features.Roles;
-using ShoeRestorationProject.Features.ShoeImages;
-using ShoeRestorationProject.Features.ShoeMeasurements;
-using ShoeRestorationProject.Features.Shoes;
-using ShoeRestorationProject.Features.ShoeTypes;
-using ShoeRestorationProject.Features.SizeMetrics;
-using ShoeRestorationProject.Features.Sizes;
-using ShoeRestorationProject.Features.SkinTypes;
-using ShoeRestorationProject.Features.Users;
+using ShoeRestorationProject.Infrastructure.Repositories.Implementations;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Repositories.Implementations;
+using ShoeRestorationProject.Infrastructure.Repositories;
+using ShoeRestorationProject.Infrastructure.Persistence;
+using ShoeRestorationProject.Features.Brands.Service;
+using ShoeRestorationProject.Features.Colors.Service;
+using ShoeRestorationProject.Features.Conditions.Service;
+using ShoeRestorationProject.Features.MeasurementMetrics.Service;
+using ShoeRestorationProject.Features.Jwt.Service;
+using ShoeRestorationProject.Features.MeasurementProperties.Service;
+using ShoeRestorationProject.Features.ShoeMeasurements.Service;
+using ShoeRestorationProject.Features.ShoeImages.Service;
+using ShoeRestorationProject.Features.Shoes.Service;
+using ShoeRestorationProject.Features.ShoeTypes.Service;
+using ShoeRestorationProject.Features.SizeMetrics.Service;
+using ShoeRestorationProject.Features.Sizes.Service;
+using ShoeRestorationProject.Features.SkinTypes.Service;
+using ShoeRestorationProject.Features.Roles.Service;
+using ShoeRestorationProject.Features.Users.Service;
+using Microsoft.AspNetCore.Authentication;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -55,7 +58,6 @@ builder.Services.AddDbContext<AppDbContext>(options =>
 
 builder.Services.AddScoped(typeof(IRepository<,>), typeof(Repository<,>));
 
-builder.Services.AddScoped<IShoesRepository, ShoesRepository>();
 
 builder.Services.AddMapster();
 
@@ -64,21 +66,21 @@ builder.Services.AddMapster();
 #region Adding Services
 
 builder.Services.AddScoped<IBrandService, BrandService>();
-builder.Services.AddScoped<ColorService>();
-builder.Services.AddScoped<ConditionService>();
+builder.Services.AddScoped<IColorService, ColorService>();
+builder.Services.AddScoped<IConditionService, ConditionService>();
 builder.Services.AddScoped<ICountryService, CountryService>();
-builder.Services.AddScoped<MeasurementMetricService>();
-builder.Services.AddScoped<MeasurementPropertyService>();
-builder.Services.AddScoped<ShoeMeasurementService>();
-builder.Services.AddScoped<ShoeImageService>();
-builder.Services.AddScoped<ShoeService>();
-builder.Services.AddScoped<ShoeTypeService>();
-builder.Services.AddScoped<SizeMetricService>();
-builder.Services.AddScoped<SizeService>();
-builder.Services.AddScoped<SkinTypeService>();
-builder.Services.AddScoped<RoleService>();
-builder.Services.AddScoped<UserService>();
-builder.Services.AddScoped<AuthenticationService>();
+builder.Services.AddScoped<IMeasurementMetricService, MeasurementMetricService>();
+builder.Services.AddScoped<IMeasurementPropertyService, MeasurementPropertyService>();
+builder.Services.AddScoped<IShoeMeasurementService, ShoeMeasurementService>();
+builder.Services.AddScoped<IShoeImageService, ShoeImageService>();
+builder.Services.AddScoped<IShoeService, ShoeService>();
+builder.Services.AddScoped<IShoeTypeService, ShoeTypeService>();
+builder.Services.AddScoped<ISizeMetricService, SizeMetricService>();
+builder.Services.AddScoped<ISizeService, SizeService>();
+builder.Services.AddScoped<ISkinTypeService, SkinTypeService>();
+builder.Services.AddScoped<IRoleService, RoleService>();
+builder.Services.AddScoped<IUserService, UserService>();
+builder.Services.AddScoped<IAuthenticationService, AuthenticationService>();
 
 builder.Services.AddSingleton<IJwtTokenService, JwtTokenService>();
 

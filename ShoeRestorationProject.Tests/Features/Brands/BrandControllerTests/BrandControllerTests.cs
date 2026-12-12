@@ -3,7 +3,6 @@ using Moq;
 using ShoeRestorationProject.Features.Brands;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
-using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Tests.Mocks.Services;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.BrandControllerTests;

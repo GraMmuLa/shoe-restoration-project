@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SizeMetrics.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.SizeMetrics.Service;
 
 namespace ShoeRestorationProject.Features.SizeMetrics
 {
     [ApiController]
     [Route("api/size-metrics")]
-    public class SizeMetricController(SizeMetricService service, ILogger<SizeMetricController> logger) : ControllerBase
+    public class SizeMetricController(ISizeMetricService service, ILogger<SizeMetricController> logger) : ControllerBase
     {
         /// <summary>Retrieves all size-metric.</summary>
         /// <remarks>Returns every size-metric currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

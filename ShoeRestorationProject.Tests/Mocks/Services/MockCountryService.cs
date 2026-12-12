@@ -1,8 +1,9 @@
 using Moq;
 using ShoeRestorationProject.Exceptions;
-using ShoeRestorationProject.Features.Countries.CountryService;
+using ShoeRestorationProject.Features.Countries.Service;
 using ShoeRestorationProject.Features.Countries.DTO;
 using ShoeRestorationProject.Tests.Helpers.Abstractions;
+using ShoeRestorationProject.Common.Exceptions;
 
 namespace ShoeRestorationProject.Tests.Mocks.Services;
 

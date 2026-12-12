@@ -1,10 +1,10 @@
 using MapsterMapper;
-using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Tests.Mocks;
 using ShoeRestorationProject.Tests.Mocks.Repositories;
-using ShoeRestorationProject.Features.Brands.BrandService;
 using ShoeRestorationProject.Tests.Helpers.TestMapper;
 using ShoeRestorationProject.Tests.Mocks.Services;
+using ShoeRestorationProject.Domain.Models;
+using ShoeRestorationProject.Features.Brands.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.BrandServiceTests;
 

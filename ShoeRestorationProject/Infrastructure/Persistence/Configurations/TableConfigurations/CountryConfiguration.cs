@@ -1,8 +1,8 @@
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
-using ShoeRestorationProject.Models;
+using ShoeRestorationProject.Domain.Models;
 
-namespace ShoeRestorationProject.Context.TableConfiguration;
+namespace ShoeRestorationProject.Infrastructure.Persistence.Configurations.TableConfigurations;
 
 public class CountryConfiguration : IEntityTypeConfiguration<Country>
 {

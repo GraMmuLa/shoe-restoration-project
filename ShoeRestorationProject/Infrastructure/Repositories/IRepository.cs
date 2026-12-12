@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using System.Linq.Expressions;
 
-namespace ShoeRestorationProject.Repositories;
+namespace ShoeRestorationProject.Infrastructure.Repositories;
 
 public interface IRepository<T, TKey> where T : class
 {

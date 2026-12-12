@@ -1,12 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.ShoeTypes.DTO;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Features.ShoeTypes.Service;
 
 namespace ShoeRestorationProject.Features.ShoeTypes
 {
     [ApiController]
     [Route("api/shoe-types")]
-    public class ShoeTypeController(ShoeTypeService service, ILogger<ShoeTypeController> logger) : ControllerBase
+    public class ShoeTypeController(IShoeTypeService service, ILogger<ShoeTypeController> logger) : ControllerBase
     {
         /// <summary>Retrieves all shoe-type.</summary>
         /// <remarks>Returns every shoe-type currently available. If the collection is empty, the endpoint responds with 204 No Content.</remarks>

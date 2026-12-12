@@ -1,10 +1,12 @@
 using MapsterMapper;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.DTO;
-using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Infrastructure.Repositories;
+using ShoeRestorationProject.Domain.Models;
 
-namespace ShoeRestorationProject.Features.Countries.CountryService;
+namespace ShoeRestorationProject.Features.Countries.Service;
 
 public class CountryService(IRepository<Country, int> repository,
     IUnitOfWork unitOfWork, IMapper mapper) : ICountryService
