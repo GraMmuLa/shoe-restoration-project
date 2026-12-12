@@ -30,7 +30,7 @@ public class AuthenticationService
     
     public async Task<JwtResponseDto> LoginAsync(LoginRequestDto loginRequestDto)
     {
-        var user = await _userRepository.GetByPropertyAsync(x => x.Username == loginRequestDto.Username, 
+        var user = await _userRepository.GetWhenAsync(x => x.Username == loginRequestDto.Username, 
                        x=>x.Role) ??
                    throw new AuthenticationException();
 
@@ -41,15 +41,15 @@ public class AuthenticationService
 
     public async Task<RegisterResponseDto> RegisterAsync(RegisterRequestDto registerRequestDto)
     {
-        if (await _userRepository.ExistsByPropertyAsync(x => x.Username == registerRequestDto.Username) ||
-            await _userRepository.ExistsByPropertyAsync(x => x.Email == registerRequestDto.Email))
+        if (await _userRepository.ExistsWhenAsync(x => x.Username == registerRequestDto.Username) ||
+            await _userRepository.ExistsWhenAsync(x => x.Email == registerRequestDto.Email))
             throw new UniqueObjectException("User already exists");
         
         var userToRegister = _mapper.Map<User>(registerRequestDto);
         
         userToRegister.PasswordHash = BCrypt.Net.BCrypt.HashPassword(registerRequestDto.Password);
 
-        var userToRegisterRole = await _roleRepository.GetByPropertyAsync(r=>r.Name == AppRoles.User)
+        var userToRegisterRole = await _roleRepository.GetWhenAsync(r=>r.Name == AppRoles.User)
             ?? throw new NotFoundException($"Role {AppRoles.User} is not found");
 
         userToRegister.RoleId = userToRegisterRole.Id;

@@ -13,7 +13,7 @@ public class MeasurementMetricService(
 {
     public async Task<MeasurementMetricResponse> AddAsync(MeasurementMetricRequest entity)
     {
-        if (await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new UniqueObjectException("MeasurementMetric already exists");
 
         var measurementMetric = await unitOfWork.ExecuteAsync(() =>
@@ -24,7 +24,7 @@ public class MeasurementMetricService(
 
     public async Task<MeasurementMetricResponse> UpdateAsync(int id, MeasurementMetricRequest measurementMetricRequest)
     {
-        var measurementMetric = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var measurementMetric = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("MeasurementMetric is not found");
 
         mapper.Map(measurementMetricRequest, measurementMetric);
@@ -36,7 +36,7 @@ public class MeasurementMetricService(
 
     public async Task<MeasurementMetricResponse> DeleteAsync(MeasurementMetricResponse entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Id == entity.Id))
+        if (!await repository.ExistsWhenAsync(x => x.Id == entity.Id))
             throw new NotFoundException("MeasurementMetric not found");
 
         return mapper.Map<MeasurementMetricResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -45,7 +45,7 @@ public class MeasurementMetricService(
 
     public async Task<MeasurementMetricResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var model = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("MeasurementMetric not found");
 
         return mapper.Map<MeasurementMetricResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -54,7 +54,7 @@ public class MeasurementMetricService(
 
     public async Task<MeasurementMetricResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id);
+        var model = await repository.GetWhenAsync(x => x.Id == id);
 
         return mapper.Map<MeasurementMetricResponse>(model ??
             throw new NotFoundException("MeasurementMetric not found"));

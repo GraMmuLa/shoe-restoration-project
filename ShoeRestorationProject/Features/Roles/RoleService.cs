@@ -21,14 +21,14 @@ public class RoleService
     
     public async Task<RoleResponse> GetByIdAsync(int id)
     {
-        var role = await _roleRepository.GetByPropertyAsync(x => x.Id == id) ??
+        var role = await _roleRepository.GetWhenAsync(x => x.Id == id) ??
                    throw new NotFoundException("Role not found");
         return _mapper.Map<RoleResponse>(role);
     }
     
     public async Task<RoleResponse> GetByNameAsync(string name)
     {
-        var role = await _roleRepository.GetByPropertyAsync(x => x.Name == name)
+        var role = await _roleRepository.GetWhenAsync(x => x.Name == name)
             ?? throw new NotFoundException("Role is not found");
         
         return _mapper.Map<RoleResponse>(role);
@@ -41,7 +41,7 @@ public class RoleService
 
     public async Task<RoleResponse> AddAsync(RoleRequest roleRequest)
     {
-        if (await _roleRepository.ExistsByPropertyAsync(x => x.Name == roleRequest.Name))
+        if (await _roleRepository.ExistsWhenAsync(x => x.Name == roleRequest.Name))
             throw new UniqueObjectException("Role already exists");
         
         var role = await _unitOfWork.ExecuteAsync(() =>
@@ -52,7 +52,7 @@ public class RoleService
 
     public async Task<RoleResponse> UpdateAsync(int id, RoleRequest roleRequest)
     {
-        var roleToUpdate = await _roleRepository.GetByPropertyAsync(x=> x.Id == id) ??
+        var roleToUpdate = await _roleRepository.GetWhenAsync(x=> x.Id == id) ??
             throw new NotFoundException("Role not found");
 
         var response = await _unitOfWork.ExecuteAsync(() =>
@@ -63,7 +63,7 @@ public class RoleService
 
     public async Task<RoleResponse> DeleteAsync(int id)
     {
-        var roleToDelete = await _roleRepository.GetByPropertyAsync(x => x.Id == id) ??
+        var roleToDelete = await _roleRepository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("Role not found");
         
         var response = await _unitOfWork.ExecuteAsync(() => 

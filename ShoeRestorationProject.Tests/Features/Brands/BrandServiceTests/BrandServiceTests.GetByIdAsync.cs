@@ -11,12 +11,12 @@ public partial class BrandServiceTests
     public async Task GetByIdAsync_ValidId_ReturnsBrandResponse()
     {
         var brand = CreateTestBrand();
+        var expectedResult = _mapper.Map<BrandResponse>(brand);
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupGetByPropertyAsync(brand);
+        _mockBrandRepository.SetupGetWhenAsync(brand);
         
-        var actualResult = await _brandService.GetByIdAsync(1);
-        var expectedResult = _mapper.Map<BrandResponse>(brand);
+        var actualResult = await _brandService.GetByIdAsync(brand.Id);
         
         Assert.Equal(expectedResult, actualResult);
     }
@@ -25,10 +25,12 @@ public partial class BrandServiceTests
     [Trait("Category", "BrandService Tests")]
     public async Task GetByIdAsync_InvalidId_ThrowsNotFoundException()
     {
+        var requestId = 2;
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupGetByPropertyAsync( null);
+        _mockBrandRepository.SetupGetWhenAsync((Brand?)null);
         
         
-        await Assert.ThrowsAsync<NotFoundException>(() => _brandService.GetByIdAsync(2));
+        await Assert.ThrowsAsync<NotFoundException>(() => _brandService.GetByIdAsync(requestId));
     }
+
 }

@@ -10,7 +10,7 @@ public class ShoeService(IShoesRepository repository, IUnitOfWork unitOfWork, IM
 {
     public async Task<ShoeResponse> AddAsync(ShoeRequest entity)
     {
-        if(await repository.ExistsByPropertyAsync(x=> x.Id == 0))
+        if(await repository.ExistsWhenAsync(x=> x.Id == 0))
             throw new UniqueObjectException("Shoe already exists");
         
         var shoe = await unitOfWork.ExecuteAsync(() =>
@@ -21,7 +21,7 @@ public class ShoeService(IShoesRepository repository, IUnitOfWork unitOfWork, IM
     
     public async Task<ShoeResponse> UpdateAsync(int id, ShoeRequest shoeRequest)
     {
-        var shoe = await repository.GetByPropertyAsync(x => x.Id == id)
+        var shoe = await repository.GetWhenAsync(x => x.Id == id)
                     ?? throw new NotFoundException("Shoe is not found");
 
         mapper.Map(shoeRequest, shoe);
@@ -33,7 +33,7 @@ public class ShoeService(IShoesRepository repository, IUnitOfWork unitOfWork, IM
 
     public async Task<ShoeResponse> DeleteAsync(ShoeResponse entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Id == entity.Id))
+        if (!await repository.ExistsWhenAsync(x => x.Id == entity.Id))
             throw new NotFoundException("Shoe not found");
             
         return mapper.Map<ShoeResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -42,7 +42,7 @@ public class ShoeService(IShoesRepository repository, IUnitOfWork unitOfWork, IM
     
     public async Task<ShoeResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id) ??
+        var model = await repository.GetWhenAsync(x=>x.Id == id) ??
                     throw new NotFoundException("Shoe not found");
             
         return mapper.Map<ShoeResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -51,7 +51,7 @@ public class ShoeService(IShoesRepository repository, IUnitOfWork unitOfWork, IM
 
     public async Task<ShoeResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id);
+        var model = await repository.GetWhenAsync(x=>x.Id == id);
         
         return mapper.Map<ShoeResponse>(model ??
             throw new NotFoundException("Shoe not found") );

@@ -31,7 +31,7 @@ public class Repository<T, TKey> : IRepository<T, TKey> where T : class
         return await query.ToListAsync();   
     }
 
-    public async Task<T?> GetByPropertyAsync(Expression<Func<T, bool>> predicate,
+    public async Task<T?> GetWhenAsync(Expression<Func<T, bool>> predicate,
         params Expression<Func<T, object>>[] includes)
     {
         IQueryable<T> query = DbSet;
@@ -42,6 +42,6 @@ public class Repository<T, TKey> : IRepository<T, TKey> where T : class
         return await query.FirstOrDefaultAsync(predicate);
     }
     
-    public async Task<bool> ExistsByPropertyAsync(Expression<Func<T, bool>> obj) =>
+    public async Task<bool> ExistsWhenAsync(Expression<Func<T, bool>> obj) =>
         await DbSet.AnyAsync(obj);
 }

@@ -16,7 +16,7 @@ public class BrandService(
 {
     public async Task<BrandResponse> AddAsync(BrandRequest entity)
     {
-        if (await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new UniqueObjectException("Brand already exists");
 
         try
@@ -35,10 +35,10 @@ public class BrandService(
 
     public async Task<BrandResponse> UpdateAsync(int id, BrandRequest brandRequest)
     {
-        var brand = await repository.GetByPropertyAsync(x => x.Id == id)
+        var brand = await repository.GetWhenAsync(x => x.Id == id)
                     ?? throw new NotFoundException("Brand is not found");
         
-        if(await repository.ExistsByPropertyAsync(x=>x.Name == brandRequest.Name && x.Id != brand.Id))
+        if(await repository.ExistsWhenAsync(x=>x.Name == brandRequest.Name && x.Id != brand.Id))
             throw new UniqueObjectException("Brand with this name already exists");
 
         mapper.Map(brandRequest, brand);
@@ -50,7 +50,7 @@ public class BrandService(
 
     public async Task<BrandResponse> DeleteAsync(BrandRequest entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (!await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new NotFoundException("Brand not found");
 
         return mapper.Map<BrandResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -59,7 +59,7 @@ public class BrandService(
 
     public async Task<BrandResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var model = await repository.GetWhenAsync(x => x.Id == id) ??
                     throw new NotFoundException("Brand not found");
 
         return mapper.Map<BrandResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -68,7 +68,7 @@ public class BrandService(
 
     public async Task<BrandResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id,
+        var model = await repository.GetWhenAsync(x => x.Id == id,
             x => x.Country);
 
         return mapper.Map<BrandResponse>(model ??

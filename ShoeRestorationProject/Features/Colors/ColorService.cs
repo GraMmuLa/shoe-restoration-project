@@ -11,7 +11,7 @@ public class ColorService(IRepository<Color, int> repository,
 {
     public async Task<ColorResponse> AddAsync(ColorRequest colorRequest)
     {
-        if(await repository.ExistsByPropertyAsync(x=> x.Name == colorRequest.Name))
+        if(await repository.ExistsWhenAsync(x=> x.Name == colorRequest.Name))
             throw new UniqueObjectException("Color already exists");
         
         var color = await unitOfWork.ExecuteAsync(() =>
@@ -22,8 +22,12 @@ public class ColorService(IRepository<Color, int> repository,
 
     public async Task<ColorResponse> UpdateAsync(int id, ColorRequest colorRequest)
     {
-        var color = await repository.GetByPropertyAsync(x => x.Id == id)
-                    ?? throw new NotFoundException("Color is not found");
+        var color = await repository.GetWhenAsync(x => x.Id == id)
+            ?? throw new NotFoundException("Color is not found");
+
+        if(await repository.ExistsWhenAsync(x => x.Id != id
+                && x.Name == colorRequest.Name))
+            throw new UniqueObjectException("Color with this name already exists");
 
         mapper.Map(colorRequest, color);
         
@@ -33,7 +37,7 @@ public class ColorService(IRepository<Color, int> repository,
 
     public async Task<ColorResponse> DeleteAsync(ColorRequest colorRequest)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Name == colorRequest.Name))
+        if (!await repository.ExistsWhenAsync(x => x.Name == colorRequest.Name))
             throw new NotFoundException("Color not found");
             
         return mapper.Map<ColorResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -42,7 +46,7 @@ public class ColorService(IRepository<Color, int> repository,
     
     public async Task<ColorResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id) ??
+        var model = await repository.GetWhenAsync(x => x.Id == id) ??
                     throw new NotFoundException("Color not found");
             
         return mapper.Map<ColorResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -51,7 +55,7 @@ public class ColorService(IRepository<Color, int> repository,
 
     public async Task<ColorResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id);
+        var model = await repository.GetWhenAsync(x=>x.Id == id);
         
         return mapper.Map<ColorResponse>(model ??
             throw new NotFoundException("Color not found") );

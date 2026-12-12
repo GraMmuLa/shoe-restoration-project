@@ -22,6 +22,7 @@ public partial class ColorServiceTests
             }
         };
 
+        _mockUnitOfWork.SetupExecuteAsync<Color>();
         _mockColorRepository.SetupGetAllAsync(colors);
 
         var expectedColors = colors.Select(x => _mapper.Map<ColorResponse>(x)).ToList();
@@ -37,6 +38,7 @@ public partial class ColorServiceTests
     {
         IList<Color> colors = new List<Color>();
 
+        _mockUnitOfWork.SetupExecuteAsync<Color>();
         _mockColorRepository.SetupGetAllAsync(colors);
 
         var actualResult = await _colorService.GetAllAsync();

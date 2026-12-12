@@ -13,18 +13,18 @@ public partial class BrandServiceTests
     public async Task AddAsync_BrandNotExists_BrandResponse()
     {
         var brand = CreateTestBrand();
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
 
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
         
         _mockBrandRepository.SetupAddAsync(brand);
-        _mockBrandRepository.SetupGetByPropertyAsync(brand);
-        _mockBrandRepository.SetupExistsByPropertyAsync(false);
-        
-        var brandRequest = new BrandRequest(brand.Name, brand.Description, brand.CountryId);
+        _mockBrandRepository.SetupGetWhenAsync(brand);
+        _mockBrandRepository.SetupExistsWhenAsync(false);
 
         var actualResult = await _brandService.AddAsync(brandRequest);
-        var expectedResult = new BrandResponse(brand.Id, brand.Name,
-            brand.Description, _mapper.Map<CountryResponse>(brand.Country));
+        var expectedResult = _mapper.Map<BrandResponse>(brand);
+        // var expectedResult = new BrandResponse(brand.Id, brand.Name,
+        //     brand.Description, _mapper.Map<CountryResponse>(brand.Country));
         
         Assert.Equal(expectedResult, actualResult);
     }
@@ -34,12 +34,10 @@ public partial class BrandServiceTests
     public async Task AddAsync_BrandAlreadyExists_UniqueObjectException()
     {
         var brand = CreateTestBrand();
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
 
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        
-        _mockBrandRepository.SetupExistsByPropertyAsync(true);
-        
-        var brandRequest = new BrandRequest(brand.Name, brand.Description, brand.CountryId);
+        _mockBrandRepository.SetupExistsWhenAsync(true);
         
         await Assert.ThrowsAsync<UniqueObjectException>(() => _brandService.AddAsync(brandRequest));
     }
@@ -49,7 +47,6 @@ public partial class BrandServiceTests
     public async Task AddAsync_BrandWithoutCountryId_BadRequestException()
     {
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        
         _mockCountryService.SetupGetByIdAsyncThrowsNotFoundException();
         
         var brandRequest = new BrandRequest("TestBrand",  null, 0);

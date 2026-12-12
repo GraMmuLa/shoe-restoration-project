@@ -10,7 +10,7 @@ public class SizeService(IRepository<Size, int> repository, IUnitOfWork unitOfWo
 {
     public async Task<SizeResponse> AddAsync(SizeRequest entity)
     {
-        if(await repository.ExistsByPropertyAsync(x=> x.Id == 0))
+        if(await repository.ExistsWhenAsync(x=> x.Id == 0))
             throw new UniqueObjectException("Size already exists");
         
         var size = await unitOfWork.ExecuteAsync(() =>
@@ -21,7 +21,7 @@ public class SizeService(IRepository<Size, int> repository, IUnitOfWork unitOfWo
     
     public async Task<SizeResponse> UpdateAsync(int id, SizeRequest sizeRequest)
     {
-        var size = await repository.GetByPropertyAsync(x => x.Id == id)
+        var size = await repository.GetWhenAsync(x => x.Id == id)
                     ?? throw new NotFoundException("Size is not found");
 
         mapper.Map(sizeRequest, size);
@@ -32,7 +32,7 @@ public class SizeService(IRepository<Size, int> repository, IUnitOfWork unitOfWo
     
     public async Task<SizeResponse> DeleteAsync(SizeResponse entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Id == entity.Id))
+        if (!await repository.ExistsWhenAsync(x => x.Id == entity.Id))
             throw new NotFoundException("Size not found");
             
         return mapper.Map<SizeResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -41,7 +41,7 @@ public class SizeService(IRepository<Size, int> repository, IUnitOfWork unitOfWo
     
     public async Task<SizeResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id) ??
+        var model = await repository.GetWhenAsync(x=>x.Id == id) ??
                     throw new NotFoundException("Size not found");
             
         return mapper.Map<SizeResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -50,7 +50,7 @@ public class SizeService(IRepository<Size, int> repository, IUnitOfWork unitOfWo
 
     public async Task<SizeResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id);
+        var model = await repository.GetWhenAsync(x=>x.Id == id);
         
         return mapper.Map<SizeResponse>(model ??
             throw new NotFoundException("Size not found") );

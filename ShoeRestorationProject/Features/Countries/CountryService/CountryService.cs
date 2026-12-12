@@ -11,7 +11,7 @@ public class CountryService(IRepository<Country, int> repository,
 {
     public async Task<CountryResponse> AddAsync(CountryRequest entity)
     {
-        if (await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new UniqueObjectException("Country already exists");
 
         var country = await unitOfWork.ExecuteAsync(() =>
@@ -22,7 +22,7 @@ public class CountryService(IRepository<Country, int> repository,
 
     public async Task<CountryResponse> UpdateAsync(int id, CountryRequest countryRequest)
     {
-        var country = await repository.GetByPropertyAsync(x => x.Id == id)
+        var country = await repository.GetWhenAsync(x => x.Id == id)
                       ?? throw new NotFoundException("Country is not found");
 
         mapper.Map(countryRequest, country);
@@ -34,7 +34,7 @@ public class CountryService(IRepository<Country, int> repository,
 
     public async Task<CountryResponse> DeleteAsync(CountryRequest entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (!await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new NotFoundException("Country not found");
 
         return mapper.Map<CountryResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -43,7 +43,7 @@ public class CountryService(IRepository<Country, int> repository,
 
     public async Task<CountryResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var model = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("Country not found");
 
         return mapper.Map<CountryResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -52,7 +52,7 @@ public class CountryService(IRepository<Country, int> repository,
 
     public async Task<CountryResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id);
+        var model = await repository.GetWhenAsync(x => x.Id == id);
 
         return mapper.Map<CountryResponse>(model ??
             throw new NotFoundException("Country not found"));

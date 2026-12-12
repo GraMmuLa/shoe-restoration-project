@@ -13,7 +13,7 @@ public class ConditionService(
 {
     public async Task<ConditionResponse> AddAsync(ConditionRequest entity)
     {
-        if (await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new UniqueObjectException("Condition already exists");
 
         var condition = await unitOfWork.ExecuteAsync(() =>
@@ -24,7 +24,7 @@ public class ConditionService(
 
     public async Task<ConditionResponse> UpdateAsync(int id, ConditionRequest conditionRequest)
     {
-        var condition = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var condition = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("Condition is not found");
 
         mapper.Map(conditionRequest, condition);
@@ -36,7 +36,7 @@ public class ConditionService(
 
     public async Task<ConditionResponse> DeleteAsync(ConditionRequest entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Name == entity.Name))
+        if (!await repository.ExistsWhenAsync(x => x.Name == entity.Name))
             throw new NotFoundException("Condition not found");
 
         return mapper.Map<ConditionResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -45,7 +45,7 @@ public class ConditionService(
 
     public async Task<ConditionResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id) ??
+        var model = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("Condition not found");
 
         return mapper.Map<ConditionResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -54,7 +54,7 @@ public class ConditionService(
 
     public async Task<ConditionResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x => x.Id == id);
+        var model = await repository.GetWhenAsync(x => x.Id == id);
 
         return mapper.Map<ConditionResponse>(model ??
             throw new NotFoundException("Condition not found"));

@@ -11,7 +11,7 @@ public class ShoeMeasurementService(IRepository<ShoeMeasurement, int> repository
 {
     public async Task<ShoeMeasurementResponse> AddAsync(ShoeMeasurementRequest entity)
     {
-        if(await repository.ExistsByPropertyAsync(x=> x.Id == entity.Value.GetHashCode()))
+        if(await repository.ExistsWhenAsync(x=> x.Id == entity.Value.GetHashCode()))
             throw new UniqueObjectException("MeasurementValue already exists");
         
         var shoeMeasurement = await unitOfWork.ExecuteAsync(() =>
@@ -22,7 +22,7 @@ public class ShoeMeasurementService(IRepository<ShoeMeasurement, int> repository
     
     public async Task<ShoeMeasurementResponse> UpdateAsync(int id, ShoeMeasurementRequest shoeMeasurementRequest)
     {
-        var shoeMeasurement = await repository.GetByPropertyAsync(x => x.Id == id)
+        var shoeMeasurement = await repository.GetWhenAsync(x => x.Id == id)
                     ?? throw new NotFoundException("ShoeMeasurement is not found");
 
         mapper.Map(shoeMeasurementRequest, shoeMeasurement);
@@ -34,7 +34,7 @@ public class ShoeMeasurementService(IRepository<ShoeMeasurement, int> repository
 
     public async Task<ShoeMeasurementResponse> DeleteAsync(ShoeMeasurementResponse entity)
     {
-        if (!await repository.ExistsByPropertyAsync(x => x.Id == entity.Id))
+        if (!await repository.ExistsWhenAsync(x => x.Id == entity.Id))
             throw new NotFoundException("MeasurementValue not found");
             
         return mapper.Map<ShoeMeasurementResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -43,7 +43,7 @@ public class ShoeMeasurementService(IRepository<ShoeMeasurement, int> repository
     
     public async Task<ShoeMeasurementResponse> DeleteAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id) ??
+        var model = await repository.GetWhenAsync(x=>x.Id == id) ??
                     throw new NotFoundException("MeasurementValue not found");
             
         return mapper.Map<ShoeMeasurementResponse>(await unitOfWork.ExecuteAsync(() =>
@@ -52,7 +52,7 @@ public class ShoeMeasurementService(IRepository<ShoeMeasurement, int> repository
 
     public async Task<ShoeMeasurementResponse> GetByIdAsync(int id)
     {
-        var model = await repository.GetByPropertyAsync(x=>x.Id == id);
+        var model = await repository.GetWhenAsync(x=>x.Id == id);
         
         return mapper.Map<ShoeMeasurementResponse>(model ??
             throw new NotFoundException("MeasurementValue not found") );

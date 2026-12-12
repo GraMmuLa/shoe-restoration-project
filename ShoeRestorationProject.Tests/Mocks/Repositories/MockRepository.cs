@@ -1,72 +1,78 @@
 using System.Linq.Expressions;
 using Moq;
-using ShoeRestorationProject.Models;
 using ShoeRestorationProject.Repositories;
 
 namespace ShoeRestorationProject.Tests.Mocks.Repositories;
 
-public class MockRepository<TModel, TId> where TModel : class
+public class MockRepository<TModel, TId>
+    where TModel : class
 {
-    private readonly Mock<IRepository<TModel, TId>> _mockBrandRepository;
+
+    public Mock<IRepository<TModel, TId>> Mock { get; set; }
+
 
     public IRepository<TModel, TId> Object
     {
-        get => _mockBrandRepository.Object;
+        get => Mock.Object;
     }
     
     public MockRepository()
     {
-        _mockBrandRepository = new Mock<IRepository<TModel, TId>>();
+        Mock = new Mock<IRepository<TModel, TId>>();
     }
 
-    public void SetupGetByPropertyAsync(TModel? returnValue)
+    public void SetupGetWhenAsync(params TModel?[] returnValues)
     {
-        _mockBrandRepository
-            .Setup(repo => repo.GetByPropertyAsync(
+        var sequence = Mock
+            .SetupSequence(repo => repo.GetWhenAsync(
                 It.IsAny<Expression<Func<TModel, bool>>>(),
-                It.IsAny<Expression<Func<TModel, object>>[]>()))
-            .ReturnsAsync(returnValue);
+                It.IsAny<Expression<Func<TModel, object>>[]>()));
+
+        foreach(TModel? returnValue in returnValues)
+            sequence.ReturnsAsync(returnValue);
     }
 
     public void SetupGetAllAsync(IList<TModel> returnValue)
     {
-        _mockBrandRepository
+        Mock
             .Setup(repo=>repo
             .GetAllAsync(It.IsAny<Expression<Func<TModel,object>>[]>()))
             .ReturnsAsync(returnValue);
     }
 
-    public void SetupExistsByPropertyAsync(bool returnValue)
+    public void SetupExistsWhenAsync(params bool[] returnValues)
     {
-        _mockBrandRepository
-            .Setup(repo=>repo.ExistsByPropertyAsync(
-            It.IsAny<Expression<Func<TModel, bool>>>()))
-            .ReturnsAsync(returnValue);
+        var sequence = Mock
+            .SetupSequence(repo=>repo.ExistsWhenAsync(
+                It.IsAny<Expression<Func<TModel, bool>>>()
+            ));
+        foreach(var returnValue in returnValues)
+            sequence.ReturnsAsync(returnValue);
     }
     
     public void SetupAddAsync(TModel returnValue)
     {
-        _mockBrandRepository
+        Mock
             .Setup(repo=>repo.AddAsync(It.IsAny<TModel>()))
             .ReturnsAsync(returnValue);
     }
 
     public void SetupAddAsyncThrows()
     {
-        _mockBrandRepository.Setup(repo => repo.AddAsync(It.IsAny<TModel>()))
+        Mock.Setup(repo => repo.AddAsync(It.IsAny<TModel>()))
             .ThrowsAsync( new Exception());
     }
 
     public void SetupDelete(TModel returnValue)
     {
-        _mockBrandRepository
+        Mock
             .Setup(repo=>repo.Delete(It.IsAny<TModel>()))
             .Returns(returnValue);
     }
 
     public void SetupUpdate(TModel returnValue)
     {
-        _mockBrandRepository
+        Mock
             .Setup(repo => repo.Update(It.IsAny<TModel>()))
             .Returns(returnValue);
     }

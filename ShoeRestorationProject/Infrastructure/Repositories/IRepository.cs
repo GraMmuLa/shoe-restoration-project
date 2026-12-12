@@ -9,7 +9,7 @@ public interface IRepository<T, TKey> where T : class
     T Update(T entity);
     T Delete(T entity);
     Task<IList<T>> GetAllAsync(params Expression<Func<T, object>>[] includes);
-    Task<T?> GetByPropertyAsync(Expression<Func<T, bool>> predicate,
+    Task<T?> GetWhenAsync(Expression<Func<T, bool>> predicate,
         params Expression<Func<T, object>>[] includes);
-    Task<bool> ExistsByPropertyAsync(Expression<Func<T, bool>> obj);
+    Task<bool> ExistsWhenAsync(Expression<Func<T, bool>> obj);
 }

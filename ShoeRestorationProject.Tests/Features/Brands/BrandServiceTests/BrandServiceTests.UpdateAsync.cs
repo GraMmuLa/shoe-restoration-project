@@ -14,10 +14,10 @@ public partial class BrandServiceTests
         var brand = CreateTestBrand();
 
         var brandId = brand.Id + 1;
-        var brandRequest = new BrandRequest(brand.Name, brand.Description, brand.CountryId);
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupGetByPropertyAsync(null);
+        _mockBrandRepository.SetupGetWhenAsync((Brand?)null);
 
         await Assert.ThrowsAsync<NotFoundException>(() => _brandService.UpdateAsync(brandId, brandRequest));
     }
@@ -32,7 +32,7 @@ public partial class BrandServiceTests
         var brandRequest = new BrandRequest("NewTestBrandName", "NewTestBrandDescription", 1);
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupGetByPropertyAsync(brand);
+        _mockBrandRepository.SetupGetWhenAsync(brand);
         _mockBrandRepository.SetupUpdate(brand);
         
         var actualResult = await _brandService.UpdateAsync(brandId, brandRequest);
@@ -47,13 +47,20 @@ public partial class BrandServiceTests
     public async Task UpdateAsync_UniqueName_UniqueObjectException()
     {
         var brand1 = CreateTestBrand();
+        var brand2 = new Brand
+        {
+            Id = 2,
+            Name = "Brand2",
+            CountryId = 1
+        };
         
+        var brand1Id = brand1.Id;
         var brandRequest = new BrandRequest("Brand2", "NewTestBrandDescription", 1);
 
-        _mockBrandRepository.SetupGetByPropertyAsync(brand1);
-        _mockBrandRepository.SetupExistsByPropertyAsync(true);
+        _mockBrandRepository.SetupGetWhenAsync(brand1);
+        _mockBrandRepository.SetupExistsWhenAsync(true);
 
         await Assert.ThrowsAsync<UniqueObjectException>(() =>
-            _brandService.UpdateAsync(brand1.Id, brandRequest));
+            _brandService.UpdateAsync(brand1Id, brandRequest));
     }
 }

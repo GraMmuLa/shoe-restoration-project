@@ -35,7 +35,7 @@ public class UserService
 
     public async Task<UserResponse> GetByIdAsync(int id)
     {
-        var user = await _userRepository.GetByPropertyAsync(x=> x.Id == id, x=> x.Role) ??
+        var user = await _userRepository.GetWhenAsync(x=> x.Id == id, x=> x.Role) ??
             throw new NotFoundException("User not found");
 
         var userDto = _mapper.Map<UserResponse>(user);

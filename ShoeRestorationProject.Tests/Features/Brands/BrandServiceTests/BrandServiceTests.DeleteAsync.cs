@@ -14,7 +14,7 @@ public partial class BrandServiceTests
 
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
         
-        _mockBrandRepository.SetupGetByPropertyAsync(brand);
+        _mockBrandRepository.SetupGetWhenAsync(brand);
         _mockBrandRepository.SetupDelete(brand);
         
         var actualResult = await _brandService.DeleteAsync(brand.Id);
@@ -32,7 +32,7 @@ public partial class BrandServiceTests
         var brandId = brand.Id;
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupExistsByPropertyAsync(false);
+        _mockBrandRepository.SetupExistsWhenAsync(false);
         
         await Assert.ThrowsAsync<NotFoundException>(() => _brandService.DeleteAsync(brandId));
     }
@@ -43,11 +43,11 @@ public partial class BrandServiceTests
     {
         var brand = CreateTestBrand();
 
-        var brandRequest = new BrandRequest(brand.Name, brand.Description, brand.CountryId);
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
         
-        _mockBrandRepository.SetupExistsByPropertyAsync(true);
+        _mockBrandRepository.SetupExistsWhenAsync(true);
         _mockBrandRepository.SetupDelete(brand);
 
         var actualResult = await _brandService.DeleteAsync(brandRequest);
@@ -62,11 +62,11 @@ public partial class BrandServiceTests
     {
         var brand = CreateTestBrand();
 
-        var brandRequest = new BrandRequest(brand.Name, brand.Description, brand.CountryId);
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
         
         _mockUnitOfWork.SetupExecuteAsync<Brand>();
         
-        _mockBrandRepository.SetupExistsByPropertyAsync(false);
+        _mockBrandRepository.SetupExistsWhenAsync(false);
 
         await Assert.ThrowsAsync<NotFoundException>(() => _brandService.DeleteAsync(brandRequest));
     }
