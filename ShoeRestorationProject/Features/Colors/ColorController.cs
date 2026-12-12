@@ -58,7 +58,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "GET /api/colors/{Id} - color not found", id);
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
@@ -84,12 +84,12 @@ public class ColorController(IColorService service, ILogger<ColorController> log
         catch (UniqueObjectException ex)
         {
             logger.LogWarning(ex, "POST /api/colors - color is already exists");
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in POST /api/colors");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -110,14 +110,17 @@ public class ColorController(IColorService service, ILogger<ColorController> log
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "PUT /api/colors - color not found");
-            return Problem(
-                statusCode: StatusCodes.Status404NotFound,
-                title: ex.Message);
+            return NotFound(ex.Message);
+        }
+        catch(UniqueObjectException ex)
+        {
+            logger.LogWarning(ex, "PUT /api/colors - color must be unique");
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in PUT /api/colors");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -138,7 +141,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "DELETE /api/colors/{Id} - color not found", id);
-            return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {

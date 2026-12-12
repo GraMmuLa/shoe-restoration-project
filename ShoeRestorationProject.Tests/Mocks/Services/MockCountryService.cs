@@ -54,6 +54,13 @@ public class MockCountryService : IMockServiceSetup<CountryResponse>
             .ThrowsAsync(new UniqueObjectException("Test Exception"));
     }
 
+        public void SetupAddAsyncThrowsBadRequestException()
+        {
+            _mockCountryService.Setup(service => service
+                .DeleteAsync(It.IsAny<CountryRequest>()))
+                .ThrowsAsync(new BadRequestException());
+        }
+
     public void SetupDeleteAsync(CountryResponse countryResponse)
     {
         _mockCountryService.Setup(service => service.DeleteAsync(countryResponse.Id))

@@ -13,6 +13,7 @@ public interface IMockServiceSetup<TResponse>
     public void SetupAddAsync(TResponse response);
 
     public void SetupAddAsyncThrowsUniqueObjectException();
+    public void SetupAddAsyncThrowsBadRequestException();
 
     public void SetupDeleteAsync(TResponse response);
 
