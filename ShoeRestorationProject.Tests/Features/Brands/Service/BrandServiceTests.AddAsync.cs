@@ -1,0 +1,54 @@
+using ShoeRestorationProject.Common.Exceptions;
+using ShoeRestorationProject.Domain.Models;
+using ShoeRestorationProject.Features.Brands.DTO;
+
+namespace ShoeRestorationProject.Tests.Features.Brands.Service;
+
+public partial class BrandServiceTests
+{
+    [Fact(DisplayName = "AddAsync - returns BrandResponse if Brand doesn't exist")]
+    [Trait("Category", "BrandService Tests")]
+    public async Task AddAsync_BrandNotExists_BrandResponse()
+    {
+        var brand = CreateTestBrand();
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
+
+        _mockUnitOfWork.SetupExecuteAsync<Brand>();
+        
+        _mockBrandRepository.SetupAddAsync(brand);
+        _mockBrandRepository.SetupGetWhenAsync(brand);
+        _mockBrandRepository.SetupExistsWhenAsync(false);
+
+        var actualResult = await _brandService.AddAsync(brandRequest);
+        var expectedResult = _mapper.Map<BrandResponse>(brand);
+        // var expectedResult = new BrandResponse(brand.Id, brand.Name,
+        //     brand.Description, _mapper.Map<CountryResponse>(brand.Country));
+        
+        Assert.Equal(expectedResult, actualResult);
+    }
+    
+    [Fact(DisplayName = "AddAsync - throws UniqueObjectException if Brand already exists")]
+    [Trait("Category", "BrandService Tests")]
+    public async Task AddAsync_BrandAlreadyExists_UniqueObjectException()
+    {
+        var brand = CreateTestBrand();
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
+
+        _mockUnitOfWork.SetupExecuteAsync<Brand>();
+        _mockBrandRepository.SetupExistsWhenAsync(true);
+        
+        await Assert.ThrowsAsync<UniqueObjectException>(() => _brandService.AddAsync(brandRequest));
+    }
+
+    [Fact(DisplayName = "AddAsync - Brand without country id throws BadRequestException")]
+    [Trait("Category", "BrandService Tests")]
+    public async Task AddAsync_BrandWithoutCountryId_BadRequestException()
+    {
+        _mockUnitOfWork.SetupExecuteAsync<Brand>();
+        _mockCountryService.SetupGetByIdAsyncThrowsNotFoundException();
+        
+        var brandRequest = new BrandRequest("TestBrand",  null, 0);
+        
+        await Assert.ThrowsAsync<BadRequestException>(() => _brandService.AddAsync(brandRequest));
+    }
+}        

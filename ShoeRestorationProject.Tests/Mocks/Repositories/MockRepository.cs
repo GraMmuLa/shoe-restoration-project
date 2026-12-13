@@ -1,5 +1,6 @@
 using System.Linq.Expressions;
 using Moq;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Infrastructure.Repositories;
 
 namespace ShoeRestorationProject.Tests.Mocks.Repositories;
@@ -55,12 +56,6 @@ public class MockRepository<TModel, TId>
         Mock
             .Setup(repo=>repo.AddAsync(It.IsAny<TModel>()))
             .ReturnsAsync(returnValue);
-    }
-
-    public void SetupAddAsyncThrows()
-    {
-        Mock.Setup(repo => repo.AddAsync(It.IsAny<TModel>()))
-            .ThrowsAsync( new Exception());
     }
 
     public void SetupDelete(TModel returnValue)

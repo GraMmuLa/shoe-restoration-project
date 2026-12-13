@@ -56,7 +56,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "GET /api/countries/{Id} - country not found", id);
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
@@ -81,12 +81,12 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
         catch (UniqueObjectException ex)
         {
             logger.LogWarning(ex, "POST /api/countries - country is already exists");
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in POST /api/countries");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -106,14 +106,17 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "PUT /api/countrys - country not found");
-            return Problem(
-                statusCode: StatusCodes.Status404NotFound,
-                title: ex.Message);
+            return NotFound(ex.Message);
+        }
+        catch(UniqueObjectException ex)
+        {
+            logger.LogWarning(ex, "PUT /api/countrys - country with this name or isocode already exists");
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in PUT /api/countrys");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -134,7 +137,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "DELETE /api/countries/{Id} - country not found", id);
-            return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
