@@ -2,21 +2,17 @@ using System;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Service;
 
-public partial class CountryServiceTests
+public partial class CountryServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "DeleteAsync returns CountryResponse if object was deleted successfully")]
     [Trait("Category", "CountryService Tests")]
-    public async Task DeleteAsync_Success_CountryResponse()
+    public async Task DeleteAsync_ValidId_DtoResponse()
     {
-        var country = new Country
-        {
-            Id = 1,
-            Name = "Italy",
-            IsoCode = "IT"
-        };
+        var country = CreateCountry();
 
         _mockCountryRepository.SetupGetWhenAsync(country);
         _mockCountryRepository.SetupDelete(country);
@@ -30,7 +26,7 @@ public partial class CountryServiceTests
 
     [Fact(DisplayName = "DeleteAsync throws NotFoundException if object was not found")]
     [Trait("Category", "CountryService Tests")]
-    public async Task DeleteAsync_NotFound_NotFoundException()
+    public async Task DeleteAsync_InvalidId_NotFoundException()
     {
         _mockCountryRepository.SetupExistsWhenAsync(false);
         _mockUnitOfWork.SetupExecuteAsync<Country>();

@@ -3,11 +3,12 @@ using Moq;
 using ShoeRestorationProject.Features.Brands;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 using ShoeRestorationProject.Tests.Mocks.Services;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Controller;
 
-public partial class BrandControllerTests
+public partial class BrandControllerTests : IBaseControllerTests
 {
     private readonly MockBrandService _mockBrandService;
     private readonly BrandController _brandController;
@@ -20,7 +21,7 @@ public partial class BrandControllerTests
             logger.Object);
     }
 
-    private static BrandResponse CreateTestBrandResponse()
+    private BrandResponse CreateTestBrandResponse()
     {
         return new BrandResponse(1, "TestBrand", "Test Description",
             new CountryResponse(1, "TestCountry", "TC"));

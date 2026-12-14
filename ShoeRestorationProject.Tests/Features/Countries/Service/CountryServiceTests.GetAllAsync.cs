@@ -1,23 +1,19 @@
 using System;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Service;
 
-public partial class CountryServiceTests
+public partial class CountryServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "GetAllAsync returns IList<CountryResponse> if table is not empty")]
     [Trait("Category", "CountryService Tests")]
-    public async Task GetAllAsync_NotEmpty_ListCountryResponse()
+    public async Task GetAllAsync_NotEmptyTable_ListDtoResponse()
     {
         var countries = new List<Country>
         {
-            new Country
-            {
-                Id = 1,
-                Name = "Italy",
-                IsoCode = "IT"
-            },
+            CreateCountry(),
             new Country
             {
                 Id = 2,
@@ -38,7 +34,7 @@ public partial class CountryServiceTests
     
     [Fact(DisplayName = "GetAllAsync returns empty IList<CountryResponse> if table is empty")]
     [Trait("Category", "CountryService Tests")]
-    public async Task GetAllAsync_Empty_EmptyListCountryResponse()
+    public async Task GetAllAsync_EmptyTable_EmptyListDtoResponse()
     {
         _mockCountryRepository.SetupGetAllAsync(new List<Country>());
 

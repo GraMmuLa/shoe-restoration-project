@@ -1,14 +1,15 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Controller;
 
-public partial class ColorControllerTests
+public partial class ColorControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "GetByIdAsync returns OkObjectResult with correct coloResponse if id is valid")]
     [Trait("Category", "ColorController Tests")]
-    public async Task GetByIdAsync_ValidId_OkObjectResult()
+    public async Task GetByIdAsync_Success_OkObjectResult()
     {
         var colorResponse = new ColorResponse(1, "Test Response");
 
@@ -24,7 +25,7 @@ public partial class ColorControllerTests
 
     [Fact(DisplayName = "GetByIdAsync returns NotFoundResult if id is invalid")]
     [Trait("Category", "ColorController Tests")]
-    public async Task GetByIdAsync_InvalidId_NotFoundResult()
+    public async Task GetByIdAsync_NotFound_NotFoundObjectResult()
     {
         _mockColorService.SetupGetByIdAsyncThrowsNotFoundException();
 

@@ -2,23 +2,16 @@ using System;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Service;
 
-public partial class ColorServiceTests
+public partial class ColorServiceTests : IBaseServiceTests
 {
-    private Color CreateColor()
-    {
-        return new Color()
-        {
-            Id = 1,
-            Name = "Test Color"
-        };
-    }
 
     [Fact(DisplayName = "DeleteAsync returns ColorResponse if deleted successfully")]
     [Trait("Category", "ColorServiceTests")]
-    public async Task DeleteAsync_Success_ColorResponse()
+    public async Task DeleteAsync_ValidId_DtoResponse()
     {
         var color = CreateColor();
     
@@ -35,7 +28,7 @@ public partial class ColorServiceTests
 
     [Fact(DisplayName = "DeleteAsync throws NotFoundException if color is not found")]
     [Trait("Category", "ColorService Tests")]
-    public async Task DeleteAsync_NotFound_NotFoundException()
+    public async Task DeleteAsync_InvalidId_NotFoundException()
     {
         var color = CreateColor();
 

@@ -1,14 +1,15 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Controller;
 
-public partial class ColorControllerTests
+public partial class ColorControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "AddAsync returns CreatedAtRouteResult if object was added successfully")]
     [Trait("Category", "ColorController Tests")]
-    public async Task AddAsync_Success_CreatedObjectResult()
+    public async Task AddAsync_Success_CreatedAtRouteResult()
     {
         var colorResponse = new ColorResponse(1, "Test Color");
 
@@ -24,7 +25,7 @@ public partial class ColorControllerTests
 
     [Fact(DisplayName = "AddAsync returns ConflictObjectResult if service throws UniqueObjectException")]
     [Trait("Category", "ColorControllerTests")]
-    public async Task AddAsync_AlreadyExists_Problem409()
+    public async Task AddAsync_UniqueObject_ConflictObjectResult()
     {
         _mockColorService.SetupAddAsyncThrowsUniqueObjectException();
 

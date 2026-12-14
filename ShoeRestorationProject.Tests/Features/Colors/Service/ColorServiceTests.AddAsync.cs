@@ -2,14 +2,15 @@ using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Service;
 
-public partial class ColorServiceTests
+public partial class ColorServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "AddAsync returns ColorResponse if object successfully added")]
     [Trait("Category", "ColorService Tests")]
-    public async Task AddAsync_Success_ColorResponse()
+    public async Task AddAsync_Success_DtoResponse()
     {
         var color = CreateColor();
         var colorRequest = _mapper.Map<ColorRequest>(color);
@@ -26,7 +27,7 @@ public partial class ColorServiceTests
 
     [Fact(DisplayName = "AddAsync throws UniqueObjectException if object already exists")]
     [Trait("Category", "ColorService Tests")]
-    public async Task AddAsync_UniqueObjectException_AlreadyExists()
+    public async Task AddAsync_AlreadyExists_UniqueObjectException()
     {
         var color = CreateColor();
         _mockUnitOfWork.SetupExecuteAsync<Color>();

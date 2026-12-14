@@ -1,13 +1,14 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Controller;
 
-public partial class BrandControllerTests
+public partial class BrandControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "UpdateAsync - returns OkObjectResult with BrandResponse if id is valid")]
     [Trait("Category", "BrandController Tests")]
-    public async Task UpdateAsync_ValidId_OkObjectResult()
+    public async Task UpdateAsync_Success_OkObjectResult()
     {
         var brandResponse = CreateTestBrandResponse();
         var brandRequest = new BrandRequest("New Brand Name",
@@ -24,7 +25,7 @@ public partial class BrandControllerTests
 
     [Fact(DisplayName = "UpdateAsync - returns NotFoundResult if id is invalid")]
     [Trait("Category", "BrandController Tests")]
-    public async Task UpdateAsync_InvalidId_NotFoundResult()
+    public async Task UpdateAsync_NotFound_NotFoundObjectResult() 
     {
         var brandRequest = new BrandRequest("New Brand Name",
             "New Brand Description", 1);

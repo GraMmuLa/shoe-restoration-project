@@ -2,10 +2,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Controller;
 
-public partial class BrandControllerTests
+public partial class BrandControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "GetAllAsync - returns OkObjectResult with IList<BrandResponse> with data if brands exist")]
     [Trait("Category", "BrandController Tests")]
@@ -32,6 +33,7 @@ public partial class BrandControllerTests
     [Fact(DisplayName = "GetAllAsync - returns NoContentResult if no brand found")]
     [Trait("Category", "BrandController Tests")]
     public async Task GetAllAsync_EmptyList_NoContentResult()
+    
     {
         IList<BrandResponse> brands = new List<BrandResponse>();
 

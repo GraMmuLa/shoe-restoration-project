@@ -2,11 +2,12 @@ using System;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 using Xunit.Sdk;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Controller;
 
-public partial class ColorControllerTests
+public partial class ColorControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "UpdateAsync returns OkObjectResult if object was updated successfully")]
     [Trait("Category", "ColorController Tests")]

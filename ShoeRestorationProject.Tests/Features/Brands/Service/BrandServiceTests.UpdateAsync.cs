@@ -3,29 +3,16 @@ using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Service;
 
-public partial class BrandServiceTests
+public partial class BrandServiceTests : IBaseServiceTests
 {
-    [Fact(DisplayName = "UpdateAsync - throws NotFoundException if id is invalid")]
-    [Trait("Category", "BrandService Tests")]
-    public async Task UpdateAsync_ValidId_ThrowsNotFoundException()
-    {
-        var brand = CreateTestBrand();
-
-        var brandId = brand.Id + 1;
-        var brandRequest = _mapper.Map<BrandRequest>(brand);
-        
-        _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        _mockBrandRepository.SetupGetWhenAsync((Brand?)null);
-
-        await Assert.ThrowsAsync<NotFoundException>(() => _brandService.UpdateAsync(brandId, brandRequest));
-    }
 
     [Fact(DisplayName = "UpdateAsync - returns BrandResponse if id is valid")]
     [Trait("Category", "BrandService Tests")]
-    public async Task UpdateAsync_ValidId_ReturnsBrandResponse()
+    public async Task UpdateAsync_ValidId_DtoResponse()
     {
         var brand = CreateTestBrand();
         
@@ -41,6 +28,21 @@ public partial class BrandServiceTests
             _mapper.Map<CountryResponse>(brand.Country));
         
         Assert.Equal(expectedResult, actualResult);
+    }
+
+    [Fact(DisplayName = "UpdateAsync - throws NotFoundException if id is invalid")]
+    [Trait("Category", "BrandService Tests")]
+    public async Task UpdateAsync_InvalidId_NotFoundException()
+    {
+                var brand = CreateTestBrand();
+
+        var brandId = brand.Id + 1;
+        var brandRequest = _mapper.Map<BrandRequest>(brand);
+        
+        _mockUnitOfWork.SetupExecuteAsync<Brand>();
+        _mockBrandRepository.SetupGetWhenAsync((Brand?)null);
+
+        await Assert.ThrowsAsync<NotFoundException>(() => _brandService.UpdateAsync(brandId, brandRequest));
     }
 
     [Fact(DisplayName = "UpdateAsync - throws UniqueObjectException if object name already exists in other brand")]
@@ -64,4 +66,5 @@ public partial class BrandServiceTests
         await Assert.ThrowsAsync<UniqueObjectException>(() =>
             _brandService.UpdateAsync(brand1Id, brandRequest));
     }
+
 }

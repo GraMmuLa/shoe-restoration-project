@@ -1,14 +1,16 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Controller;
 
-public partial class BrandControllerTests
+public partial class BrandControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "DeleteByIdAsync - returns OkObjectResult with BrandResponse " +
         "of a deleted brand if id is valid")]
     [Trait("Category", "BrandController Tests")]
-    public async Task DeleteByIdAsync_ValidId_OkObjectResult()
+
+    public async Task DeleteAsync_Success_OkObjectResult()
     {
         var brandResponse = CreateTestBrandResponse();
         var brandResponseId = brandResponse.Id;
@@ -23,7 +25,7 @@ public partial class BrandControllerTests
 
     [Fact(DisplayName = "DeleteByIdAsync - returns NotFoundResult if id is invalid")]
     [Trait("Category", "BrandController Tests")]
-    public async Task DeleteByIdAsync_InvalidId_NotFoundResult()
+    public async Task DeleteAsync_NotFound_NotFoundObjectResult()
     {
         var brandId = 1;
 

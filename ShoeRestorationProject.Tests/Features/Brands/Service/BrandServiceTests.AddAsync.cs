@@ -1,14 +1,15 @@
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Service;
 
-public partial class BrandServiceTests
+public partial class BrandServiceTests  : IBaseServiceTests
 {
     [Fact(DisplayName = "AddAsync - returns BrandResponse if Brand doesn't exist")]
     [Trait("Category", "BrandService Tests")]
-    public async Task AddAsync_BrandNotExists_BrandResponse()
+    public async Task AddAsync_Success_DtoResponse()
     {
         var brand = CreateTestBrand();
         var brandRequest = _mapper.Map<BrandRequest>(brand);
@@ -29,7 +30,7 @@ public partial class BrandServiceTests
     
     [Fact(DisplayName = "AddAsync - throws UniqueObjectException if Brand already exists")]
     [Trait("Category", "BrandService Tests")]
-    public async Task AddAsync_BrandAlreadyExists_UniqueObjectException()
+    public async Task AddAsync_AlreadyExists_UniqueObjectException()
     {
         var brand = CreateTestBrand();
         var brandRequest = _mapper.Map<BrandRequest>(brand);

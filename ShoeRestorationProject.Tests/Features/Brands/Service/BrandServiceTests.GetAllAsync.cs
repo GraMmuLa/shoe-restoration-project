@@ -1,13 +1,14 @@
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Service;
 
-public partial class BrandServiceTests
+public partial class BrandServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "GetAllAsync - returns IList<BrandResponse> with data")]
     [Trait("Category", "BrandService Tests")]
-    public async Task GetAll_NotEmptyCollection_ReturnsAllBrands()
+    public async Task GetAllAsync_NotEmptyTable_ListDtoResponse()
     {
         IList<Brand> brands = new List<Brand>()
         {
@@ -27,7 +28,7 @@ public partial class BrandServiceTests
     
     [Fact(DisplayName = "GetAllAsync - returns empty IList<BrandResponse>")]
     [Trait("Category", "BrandService Tests")]
-    public async Task GetAll_EmptyCollection_ReturnsEmptyCollection()
+    public async Task GetAllAsync_EmptyTable_EmptyListDtoResponse()
     {
         IList<Brand> brands = new List<Brand>();
         

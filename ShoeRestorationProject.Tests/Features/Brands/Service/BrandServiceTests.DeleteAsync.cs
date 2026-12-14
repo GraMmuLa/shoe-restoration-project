@@ -1,14 +1,15 @@
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Service;
 
-public partial class BrandServiceTests
+public partial class BrandServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "DeleteAsync - returns BrandResponse if brandId is valid")]
     [Trait("Category", "BrandService Tests")]
-    public async Task DeleteAsync_ValidId_ReturnsBrandResponse()
+    public async Task DeleteAsync_ValidId_DtoResponse()
     {
         var brand = CreateTestBrand();
 
@@ -25,7 +26,7 @@ public partial class BrandServiceTests
 
     [Fact(DisplayName = "DeleteAsync - throws NotFoundException if brandId is invalid")]
     [Trait("Category", "BrandService Tests")]
-    public async Task DeleteAsync_InvalidId_ThrowsNotFoundException()
+    public async Task DeleteAsync_InvalidId_NotFoundException()
     {
         var brand = CreateTestBrand();
         
@@ -35,39 +36,5 @@ public partial class BrandServiceTests
         _mockBrandRepository.SetupExistsWhenAsync(false);
         
         await Assert.ThrowsAsync<NotFoundException>(() => _brandService.DeleteAsync(brandId));
-    }
-
-    [Fact(DisplayName = "DeleteAsync - returns BrandResponse if BrandRequest is valid")]
-    [Trait("Category", "BrandService Tests")]
-    public async Task DeleteAsync_BrandNotExists_ReturnBrandResponse()
-    {
-        var brand = CreateTestBrand();
-
-        var brandRequest = _mapper.Map<BrandRequest>(brand);
-        
-        _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        
-        _mockBrandRepository.SetupExistsWhenAsync(true);
-        _mockBrandRepository.SetupDelete(brand);
-
-        var actualResult = await _brandService.DeleteAsync(brandRequest);
-        var expectedResult = _mapper.Map<BrandResponse>(brand);
-        
-        Assert.Equal(expectedResult, actualResult);
-    }
-
-    [Fact(DisplayName = "DeleteAsync - throws NotFoundException if BrandRequest is invalid")]
-    [Trait("Category", "BrandService Tests")]
-    public async Task DeleteAsync_BrandAlreadyExists_ThrowsNotFoundException()
-    {
-        var brand = CreateTestBrand();
-
-        var brandRequest = _mapper.Map<BrandRequest>(brand);
-        
-        _mockUnitOfWork.SetupExecuteAsync<Brand>();
-        
-        _mockBrandRepository.SetupExistsWhenAsync(false);
-
-        await Assert.ThrowsAsync<NotFoundException>(() => _brandService.DeleteAsync(brandRequest));
     }
 }

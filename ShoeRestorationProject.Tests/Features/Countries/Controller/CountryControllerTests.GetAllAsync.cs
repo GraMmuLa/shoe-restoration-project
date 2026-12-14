@@ -3,14 +3,15 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Controller;
 
-public partial class CountryControllerTests
+public partial class CountryControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "GetAllAsync returns OkObjectResult and correct list if list is not empty")]
     [Trait("Category", "CountryController Tests")]
-    public async Task GetAllAsync_NotEmpty_OkObjectResult()
+    public async Task GetAllAsync_NotEmptyList_OkObjectResult()
     {
         var colorResponses = new List<CountryResponse>
         {
@@ -28,7 +29,7 @@ public partial class CountryControllerTests
 
     [Fact(DisplayName = "GetAllAsync returns NoContentResult if list is empty")]
     [Trait("Category", "CountryController Tests")]
-    public async Task GetAllAsync_Empty_NoContentResult()
+    public async Task GetAllAsync_EmptyList_NoContentResult()
     {
 
         _mockCountryService.SetupGetAllAsync(new List<CountryResponse>());

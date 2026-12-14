@@ -3,10 +3,11 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Controller;
 
-public partial class CountryControllerTests
+public partial class CountryControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "DeleteAsync returns OkObjectResult if object was deleted successfully")]
     [Trait("Category", "CountryController Tests")]

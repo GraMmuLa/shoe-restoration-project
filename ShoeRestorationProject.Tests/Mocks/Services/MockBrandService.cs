@@ -3,7 +3,7 @@ using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Brands.Service;
-using ShoeRestorationProject.Tests.Helpers.Abstractions;
+using ShoeRestorationProject.Tests.Abstraction.Mock;
 
 namespace ShoeRestorationProject.Tests.Mocks.Services;
 

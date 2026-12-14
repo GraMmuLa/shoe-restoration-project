@@ -1,14 +1,15 @@
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Controller;
 
-public partial class CountryControllerTests
+public partial class CountryControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "AddAsync returns CreatedAtRouteResult if object was added successfully")]
     [Trait("Category", "CountryController Tests")]
-    public async Task AddAsync_Success_CreatedObjectResult()
+    public async Task AddAsync_Success_CreatedAtRouteResult()
     {
         var countryResponse = new CountryResponse(1, "Italy", "IT");
 
@@ -24,7 +25,7 @@ public partial class CountryControllerTests
 
     [Fact(DisplayName = "AddAsync returns ConflictObjectResult if service throws UniqueObjectException")]
     [Trait("Category", "CountryControllerTests")]
-    public async Task AddAsync_AlreadyExists_Problem409()
+    public async Task AddAsync_UniqueObject_ConflictObjectResult()
     {
         _mockCountryService.SetupAddAsyncThrowsUniqueObjectException();
 

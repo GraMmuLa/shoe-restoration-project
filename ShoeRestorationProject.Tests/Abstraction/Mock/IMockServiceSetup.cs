@@ -1,4 +1,4 @@
-namespace ShoeRestorationProject.Tests.Helpers.Abstractions;
+namespace ShoeRestorationProject.Tests.Abstraction.Mock;
 
 public interface IMockServiceSetup<TResponse>
 {

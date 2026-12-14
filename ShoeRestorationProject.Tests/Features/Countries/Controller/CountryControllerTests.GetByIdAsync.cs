@@ -3,14 +3,15 @@ using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Features.Colors.DTO;
 using ShoeRestorationProject.Features.Countries;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Controller;
 
-public partial class CountryControllerTests
+public partial class CountryControllerTests : IBaseControllerTests
 {
     [Fact(DisplayName = "GetByIdAsync returns OkObjectResult with correct coloResponse if id is valid")]
     [Trait("Category", "CountryController Tests")]
-    public async Task GetByIdAsync_ValidId_OkObjectResult()
+    public async Task GetByIdAsync_Success_OkObjectResult()
     {
         var countryResponse = new CountryResponse(1, "Italy", "IT");
 
@@ -26,7 +27,7 @@ public partial class CountryControllerTests
 
     [Fact(DisplayName = "GetByIdAsync returns NotFoundResult if id is invalid")]
     [Trait("Category", "CountryController Tests")]
-    public async Task GetByIdAsync_InvalidId_NotFoundResult()
+    public async Task GetByIdAsync_NotFound_NotFoundObjectResult()
     {
         _mockCountryService.SetupGetByIdAsyncThrowsNotFoundException();
 

@@ -1,21 +1,17 @@
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Service;
 
-public partial class CountryServiceTests
+public partial class CountryServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "GetByIdAsync returns correct CountryResponse if id is valid")]
     [Trait("Category", "CountryService Tests")]
-    public async Task GetByIdAsync_ValidId_CountryResponse()
+    public async Task GetByIdAsync_ValidId_DtoResponse()
     {
-        var country = new Country
-        {
-            Id = 1,
-            Name = "Italy",
-            IsoCode = "IT"
-        };
+        var country = CreateCountry();
 
         _mockCountryRepository.SetupGetWhenAsync(country);
         _mockUnitOfWork.SetupExecuteAsync<Country>();

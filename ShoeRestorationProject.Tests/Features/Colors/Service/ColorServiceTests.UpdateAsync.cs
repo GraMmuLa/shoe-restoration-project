@@ -4,14 +4,15 @@ using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Colors.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Colors.Service;
 
-public partial class ColorServiceTests
+public partial class ColorServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "UpdateAsync returns ColorResponse if object updated successfully")]
     [Trait("Category", "ColorService Tests")]
-    public async Task UpdateAsync_Success_ColorResponse()
+    public async Task UpdateAsync_ValidId_DtoResponse()
     {
         var color = CreateColor();
         var updatedColor = new Color
@@ -34,7 +35,7 @@ public partial class ColorServiceTests
 
     [Fact(DisplayName = "UpdateAsync throws NotFoundException if color not found")]
     [Trait("Category", "ColorService Tests")]
-    public async Task UpdateAsync_NotFound_NotFoundException()
+    public async Task UpdateAsync_InvalidId_NotFoundException()
     {
         var color = CreateColor();
         _mockUnitOfWork.SetupExecuteAsync<Color>();

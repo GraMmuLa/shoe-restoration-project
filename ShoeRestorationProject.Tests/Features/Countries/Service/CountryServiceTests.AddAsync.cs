@@ -2,21 +2,17 @@ using System;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Service;
 
-public partial class CountryServiceTests
+public partial class CountryServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "AddAsync returns CountryResponse if object was added successfully")]
     [Trait("Category", "CountryService Tests")]
-    public async Task AddAsync_Success_CountryResponse()
+    public async Task AddAsync_Success_DtoResponse()
     {
-        var country = new Country
-        {
-            Id = 1,
-            Name = "Italy",
-            IsoCode = "IT"
-        };
+        var country = CreateCountry();
 
         _mockCountryRepository.SetupAddAsync(country);
         _mockCountryRepository.SetupGetWhenAsync(country);

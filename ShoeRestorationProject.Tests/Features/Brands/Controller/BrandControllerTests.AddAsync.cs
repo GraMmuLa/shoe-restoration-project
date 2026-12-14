@@ -1,13 +1,15 @@
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.VisualBasic;
 using ShoeRestorationProject.Features.Brands.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Controller;
 
 namespace ShoeRestorationProject.Tests.Features.Brands.Controller;
 
-public partial class BrandControllerTests
+public partial class BrandControllerTests : IBaseControllerTests
 {
-    [Fact(DisplayName = "AddAsync returns CreatedAtRouteResult if requested brand is not found")]
+    [Fact(DisplayName = "AddAsync returns CreatedAtRouteResult if requested brand created successfully")]
     [Trait("Category", "BrandController Tests")]
-    public async Task AddAsync_NoBrandFond_CreatedAtRouteResult()
+    public async Task AddAsync_Success_CreatedAtRouteResult()
     {
         var brandResponse = CreateTestBrandResponse();
         var brandRequest = new BrandRequest("Test Brand", "Test Description", 1);
@@ -24,7 +26,7 @@ public partial class BrandControllerTests
 
     [Fact(DisplayName = "AddAsync returns Problem with status code 409 if service throws UniqueObjectException")]
     [Trait("Category", "BrandController Tests")]
-    public async Task AddAsync_UniqueObjectException_ProblemWithStatusCode409()
+    public async Task AddAsync_UniqueObject_ConflictObjectResult()
     {
         var brandRequest = new BrandRequest("Test Brand", "Test Description", 1);
 

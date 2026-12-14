@@ -3,21 +3,17 @@ using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.DTO;
+using ShoeRestorationProject.Tests.Abstraction.Service;
 
 namespace ShoeRestorationProject.Tests.Features.Countries.Service;
 
-public partial class CountryServiceTests
+public partial class CountryServiceTests : IBaseServiceTests
 {
     [Fact(DisplayName = "UpdateAsync returns CountryResponse if object was updated successfully")]
     [Trait("Category", "CountryService Tests")]
-    public async Task UpdateAsync_Success_CountryResponse()
+    public async Task UpdateAsync_ValidId_DtoResponse()
     {
-        var country = new Country
-        {
-            Id = 1,
-            Name = "Italy",
-            IsoCode = "IT"
-        };
+        var country = CreateCountry();
 
         _mockCountryRepository.SetupExistsWhenAsync(false);
         _mockCountryRepository.SetupGetWhenAsync(country);
@@ -34,7 +30,7 @@ public partial class CountryServiceTests
 
     [Fact(DisplayName = "UpdateAsync throws NotFoundException if object was not found")]
     [Trait("Category", "CountryService Tests")]
-    public async Task UpdateAsync_NotFound_NotFoundException()
+    public async Task UpdateAsync_InvalidId_NotFoundException()
     {
         _mockCountryRepository.SetupExistsWhenAsync(false);
         _mockUnitOfWork.SetupExecuteAsync<Country>();
