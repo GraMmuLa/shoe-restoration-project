@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.Roles.DTO;
 using ShoeRestorationProject.Features.Roles.Service;
@@ -12,13 +11,15 @@ public class RoleController : ControllerBase
 {
     private readonly IRoleService _roleService;
 
+
+    // TODO Create logger and implement logging
     public RoleController(IRoleService roleService)
     {
         _roleService = roleService;
     }
     
     [HttpGet]
-    public async Task<ActionResult<IList<RoleResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<RoleResponse>>> GetAll()
     {
         var result = await _roleService.GetAllAsync();
         if (result.Count == 0)
@@ -26,8 +27,8 @@ public class RoleController : ControllerBase
         return Ok(result);
     }
     
-    [HttpGet("{id:int}", Name = nameof(GetByIdAsync))]
-    public async Task<ActionResult<RoleResponse>> GetByIdAsync(int id)
+    [HttpGet("{id:int}", Name = nameof(GetById))]
+    public async Task<ActionResult<RoleResponse>> GetById(int id)
     {
         try
         {
@@ -45,12 +46,12 @@ public class RoleController : ControllerBase
     }
 
     [HttpPost]
-    public async Task<ActionResult<RoleResponse>> AddAsync(RoleRequest roleRequest)
+    public async Task<ActionResult<RoleResponse>> Add(RoleRequest roleRequest)
     {
         try
         {
             var result = await _roleService.AddAsync(roleRequest);
-            return CreatedAtAction(actionName: nameof(GetByIdAsync),
+            return CreatedAtAction(actionName: nameof(GetById),
                 routeValues: new {id = result.Id},
                 value: result);
         }
@@ -60,12 +61,12 @@ public class RoleController : ControllerBase
         }
         catch (Exception ex)
         {
-            return StatusCode(StatusCodes.Status500InternalServerError, ex.Message);
+            return BadRequest(ex.Message);
         }
     }
 
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult<RoleResponse>> DeleteAsync(int id)
+    public async Task<ActionResult<RoleResponse>> Delete(int id)
     {
         try
         {
@@ -83,7 +84,7 @@ public class RoleController : ControllerBase
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ActionResult<RoleResponse>> UpdateAsync(int id, RoleRequest roleRequest)
+    public async Task<ActionResult<RoleResponse>> Update(int id, RoleRequest roleRequest)
     {
         try
         {

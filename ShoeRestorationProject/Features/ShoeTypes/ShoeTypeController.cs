@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.ShoeTypes.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.ShoeTypes.Service;
@@ -18,7 +17,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
         [ProducesResponseType(200)]
         [ProducesResponseType(204)]
         [HttpGet]
-        public async Task<ActionResult<IList<ShoeTypeResponse>>> GetAllAsync()
+        public async Task<ActionResult<IList<ShoeTypeResponse>>> GetAll()
         {
             logger.LogInformation("GET /api/shoe-types - request to get all shoe-type");
             try
@@ -36,7 +35,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in GET /api/shoe-type");
-                return StatusCode(500, "Internal server error.");
+                return BadRequest(ex.Message);
             }
         }
 
@@ -44,7 +43,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
         [ProducesResponseType(200)]
         [ProducesResponseType(404)]
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<ShoeTypeResponse>> GetByIdAsync(int id)
+        public async Task<ActionResult<ShoeTypeResponse>> GetById(int id)
         {
             logger.LogInformation("GET /api/shoe-types/{Id} - request to get shoe-type by id", id);
             try
@@ -56,12 +55,12 @@ namespace ShoeRestorationProject.Features.ShoeTypes
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "GET /api/shoe-types/{Id} - shoe-type not found", id);
-                return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in GET /api/shoe-types/{Id}", id);
-                return StatusCode(500, "Internal server error.");
+                return BadRequest(ex.Message);
             }
         }
 
@@ -69,7 +68,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
         [ProducesResponseType(400)]
         [ProducesResponseType(409)]
         [HttpPost]
-        public async Task<ActionResult> AddAsync([FromForm] ShoeTypeRequest shoeTypeRequest)
+        public async Task<ActionResult> Add([FromForm] ShoeTypeRequest shoeTypeRequest)
         {
             logger.LogInformation("POST /api/shoe-types - attempt to add shoe-type: {@ShoeTypeRequest}",
                 shoeTypeRequest);
@@ -77,17 +76,17 @@ namespace ShoeRestorationProject.Features.ShoeTypes
             {
                 var result = await service.AddAsync(shoeTypeRequest);
                 logger.LogInformation("POST /api/shoe-types - shoe-type added successfully");
-                return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (UniqueObjectException ex)
             {
                 logger.LogWarning(ex, "POST /api/shoe-types - shoe-type is already exists");
-                return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+                return Conflict(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in POST /api/shoe-types");
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
 
@@ -95,7 +94,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateAsync(int id, ShoeTypeRequest obj)
+        public async Task<ActionResult> Update(int id, ShoeTypeRequest obj)
         {
             logger.LogInformation("PUT /api/shoe-types - attempt to update shoe-type: {@ShoeTypeRequest}", obj);
             try
@@ -107,14 +106,12 @@ namespace ShoeRestorationProject.Features.ShoeTypes
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "PUT /api/shoe-types - shoe-type not found");
-                return Problem(
-                    statusCode: StatusCodes.Status404NotFound,
-                    title: ex.Message);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in PUT /api/shoe-types");
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
 
@@ -123,7 +120,7 @@ namespace ShoeRestorationProject.Features.ShoeTypes
         [ProducesResponseType(404)]
         [ProducesResponseType(400)]
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> DeleteAsync(int id)
+        public async Task<ActionResult> Delete(int id)
         {
             logger.LogInformation("DELETE /api/shoe-types/{Id} - attempt to delete shoe-type", id);
             try
@@ -135,12 +132,12 @@ namespace ShoeRestorationProject.Features.ShoeTypes
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "DELETE /api/shoe-types/{Id} - shoe-type not found", id);
-                return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in DELETE /api/shoe-types/{Id}", id);
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
     }

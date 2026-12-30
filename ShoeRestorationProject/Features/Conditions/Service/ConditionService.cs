@@ -1,5 +1,4 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Features.Conditions.DTO;
 using ShoeRestorationProject.Common.Exceptions;
@@ -28,6 +27,9 @@ public class ConditionService(
     {
         var condition = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("Condition is not found");
+
+        if(await repository.ExistsWhenAsync(x=>x.Id != id && x.Name == conditionRequest.Name))
+            throw new UniqueObjectException("Condition with this name already exists");
 
         mapper.Map(conditionRequest, condition);
 

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Sizes.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.Sizes.Service;
@@ -18,7 +17,7 @@ namespace ShoeRestorationProject.Features.Sizes
         [ProducesResponseType(200)]
         [ProducesResponseType(204)]
         [HttpGet]
-        public async Task<ActionResult<IList<SizeResponse>>> GetAllAsync()
+        public async Task<ActionResult<IList<SizeResponse>>> GetAll()
         {
             logger.LogInformation("GET /api/sizes - request to get all sizes");
             try
@@ -44,7 +43,7 @@ namespace ShoeRestorationProject.Features.Sizes
         [ProducesResponseType(200)]
         [ProducesResponseType(404)]
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<SizeResponse>> GetByIdAsync(int id)
+        public async Task<ActionResult<SizeResponse>> GetById(int id)
         {
             logger.LogInformation("GET /api/sizes/{Id} - request to get size by id", id);
             try
@@ -69,14 +68,14 @@ namespace ShoeRestorationProject.Features.Sizes
         [ProducesResponseType(400)]
         [ProducesResponseType(409)]
         [HttpPost]
-        public async Task<ActionResult> AddAsync([FromForm] SizeRequest sizes)
+        public async Task<ActionResult> Add([FromForm] SizeRequest sizes)
         {
             logger.LogInformation("POST /api/sizes - attempt to add size: {@SizeRequest}", sizes);
             try
             {
                 var result = await service.AddAsync(sizes);
                 logger.LogInformation("POST /api/sizes - size added successfully");
-                return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (UniqueObjectException ex)
             {
@@ -94,7 +93,7 @@ namespace ShoeRestorationProject.Features.Sizes
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateAsync(int id, SizeRequest obj)
+        public async Task<ActionResult> Update(int id, SizeRequest obj)
         {
             logger.LogInformation("PUT /api/sizes - attempt to update size: {@SizeRequest}", obj);
             try
@@ -122,7 +121,7 @@ namespace ShoeRestorationProject.Features.Sizes
         [ProducesResponseType(404)]
         [ProducesResponseType(400)]
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> DeleteAsync(int id)
+        public async Task<ActionResult> Delete(int id)
         {
             logger.LogInformation("DELETE /api/sizes/{Id} - attempt to delete size", id);
             try

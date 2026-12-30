@@ -30,6 +30,7 @@ using ShoeRestorationProject.Features.SkinTypes.Service;
 using ShoeRestorationProject.Features.Roles.Service;
 using ShoeRestorationProject.Features.Users.Service;
 using Microsoft.AspNetCore.Authentication;
+using ShoeRestorationProject.Middleware;
 
 Log.Logger = new LoggerConfiguration()
     .MinimumLevel.Information()
@@ -53,6 +54,8 @@ builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(
         connectionString,
         sql => sql.MigrationsAssembly(typeof(AppDbContext).Assembly.FullName)));
+
+builder.Services.AddTransient<GlobalExceptionHandlerMiddleware>();
 
 #region Adding Repositories
 
@@ -133,6 +136,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddRouting(options => options.LowercaseUrls = true);
 
 var app = builder.Build();
+
+app.UseMiddleware<GlobalExceptionHandlerMiddleware>();
 
 app.UseHttpsRedirection();
 app.UseRouting();

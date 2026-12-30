@@ -1,7 +1,7 @@
 using System.Net;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.Jwt;
 using ShoeRestorationProject.Features.Users.DTO;
 using ShoeRestorationProject.Features.Users.Service;
@@ -21,14 +21,14 @@ public class UserController : ControllerBase
 
 
     [HttpGet]
-    public async Task<ActionResult<IList<UserResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<UserResponse>>> GetAll()
     {
         var users = await _userService.GetAllAsync();
         return users.Count == 0 ? NoContent() : Ok(users);
     }
 
     [HttpGet("{id:int}"), ActionName("GetByIdAsync")]
-    public async Task<ActionResult<UserResponse>> GetByIdAsync([FromRoute] int id)
+    public async Task<ActionResult<UserResponse>> GetById([FromRoute] int id)
     {
         try
         {

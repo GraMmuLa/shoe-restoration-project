@@ -1,5 +1,4 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Features.Colors.DTO;
 using ShoeRestorationProject.Common.Exceptions;

@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Common.Exceptions;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Colors.DTO;
 using ShoeRestorationProject.Features.Colors.Service;
 
@@ -20,7 +19,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<ColorResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<ColorResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/colors - request to get all colors");
         try
@@ -46,7 +45,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ColorResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<ColorResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/colors/{Id} - request to get color by id", id);
         try
@@ -72,14 +71,14 @@ public class ColorController(IColorService service, ILogger<ColorController> log
     [ProducesResponseType(409)]
     [Authorize(Roles="Admin")]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] ColorRequest color)
+    public async Task<ActionResult> Add([FromForm] ColorRequest color)
     {
         logger.LogInformation("POST /api/colors - attempt to add color: {@ColorRequest}", color);
         try
         {
             var result = await service.AddAsync(color);
             logger.LogInformation("POST /api/colors - color added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
@@ -98,7 +97,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
     [ProducesResponseType(404)]
     [Authorize(Roles="Admin")]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, ColorRequest obj)
+    public async Task<ActionResult> Update(int id, ColorRequest obj)
     {
         logger.LogInformation("PUT /api/colors - attempt to update color: {@ColorRequest}", obj);
         try
@@ -129,7 +128,7 @@ public class ColorController(IColorService service, ILogger<ColorController> log
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/colors/{Id} - attempt to delete color", id);
         try

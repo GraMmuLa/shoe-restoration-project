@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SizeMetrics.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.SizeMetrics.Service;
@@ -18,7 +17,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
         [ProducesResponseType(200)]
         [ProducesResponseType(204)]
         [HttpGet]
-        public async Task<ActionResult<IList<SizeMetricResponse>>> GetAllAsync()
+        public async Task<ActionResult<IList<SizeMetricResponse>>> GetAll()
         {
             logger.LogInformation("GET /api/size-metrics - request to get all size-metric");
             try
@@ -44,7 +43,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
         [ProducesResponseType(200)]
         [ProducesResponseType(404)]
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<SizeMetricResponse>> GetByIdAsync(int id)
+        public async Task<ActionResult<SizeMetricResponse>> GetById(int id)
         {
             logger.LogInformation("GET /api/size-metrics/{Id} - request to get size-metric by id", id);
             try
@@ -61,7 +60,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in GET /api/size-metrics/{Id}", id);
-                return StatusCode(500, "Internal server error.");
+                return BadRequest(ex.Message);
             }
         }
 
@@ -69,7 +68,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
         [ProducesResponseType(400)]
         [ProducesResponseType(409)]
         [HttpPost]
-        public async Task<ActionResult> AddAsync([FromForm] SizeMetricRequest sizeMetric)
+        public async Task<ActionResult> Add([FromForm] SizeMetricRequest sizeMetric)
         {
             logger.LogInformation("POST /api/size-metrics - attempt to add size-metric: {@SizeMetricRequest}",
                 sizeMetric);
@@ -77,17 +76,17 @@ namespace ShoeRestorationProject.Features.SizeMetrics
             {
                 var result = await service.AddAsync(sizeMetric);
                 logger.LogInformation("POST /api/size-metrics - size-metric added successfully");
-                return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (UniqueObjectException ex)
             {
                 logger.LogWarning(ex, "POST /api/size-metrics - size-metric is already exists");
-                return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+                return Conflict(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in POST /api/size-metrics");
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
 
@@ -95,7 +94,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateAsync(int id, SizeMetricRequest obj)
+        public async Task<ActionResult> Update(int id, SizeMetricRequest obj)
         {
             logger.LogInformation("PUT /api/size-metrics - attempt to update size-metric: {@SizeMetricRequest}", obj);
             try
@@ -107,14 +106,12 @@ namespace ShoeRestorationProject.Features.SizeMetrics
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "PUT /api/size-metrics - size-metric not found");
-                return Problem(
-                    statusCode: StatusCodes.Status404NotFound,
-                    title: ex.Message);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in PUT /api/size-metrics");
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
 
@@ -123,7 +120,7 @@ namespace ShoeRestorationProject.Features.SizeMetrics
         [ProducesResponseType(404)]
         [ProducesResponseType(400)]
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> DeleteAsync(int id)
+        public async Task<ActionResult> Delete(int id)
         {
             logger.LogInformation("DELETE /api/size-metrics/{Id} - attempt to delete size-metric", id);
             try
@@ -135,12 +132,12 @@ namespace ShoeRestorationProject.Features.SizeMetrics
             catch (NotFoundException ex)
             {
                 logger.LogWarning(ex, "DELETE /api/size-metrics/{Id} - size-metric not found", id);
-                return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+                return NotFound(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in DELETE /api/size-metrics/{Id}", id);
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
     }

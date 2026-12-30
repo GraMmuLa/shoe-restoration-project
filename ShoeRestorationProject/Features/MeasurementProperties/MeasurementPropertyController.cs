@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.MeasurementProperties.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.MeasurementProperties.Service;
@@ -20,7 +19,7 @@ public class MeasurementPropertyController(
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<MeasurementPropertyResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<MeasurementPropertyResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/measurement-properties - request to get all measurement property");
         try
@@ -39,7 +38,7 @@ public class MeasurementPropertyController(
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in GET /api/measurement property");
-            return StatusCode(500, "Internal server error.");
+            return BadRequest(ex.Message);
         }
     }
 
@@ -47,7 +46,7 @@ public class MeasurementPropertyController(
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<MeasurementPropertyResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<MeasurementPropertyResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/measurement-properties/{Id} - request to get measurement property by id", id);
         try
@@ -60,12 +59,12 @@ public class MeasurementPropertyController(
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "GET /api/measurement-properties/{Id} - measurement property not found", id);
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in GET /api/measurement-properties/{Id}", id);
-            return StatusCode(500, "Internal server error.");
+            return BadRequest();
         }
     }
 
@@ -73,7 +72,7 @@ public class MeasurementPropertyController(
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] MeasurementPropertyRequest measurementProperty)
+    public async Task<ActionResult> Add([FromForm] MeasurementPropertyRequest measurementProperty)
     {
         logger.LogInformation(
             "POST /api/measurement-properties - attempt to add measurement property: {@MeasurementPropertyRequest}",
@@ -82,17 +81,17 @@ public class MeasurementPropertyController(
         {
             var result = await service.AddAsync(measurementProperty);
             logger.LogInformation("POST /api/measurement-properties - measurement property added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
             logger.LogWarning(ex, "POST /api/measurement-properties - measurement property is already exists");
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in POST /api/measurement-properties");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -100,7 +99,7 @@ public class MeasurementPropertyController(
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, MeasurementPropertyRequest obj)
+    public async Task<ActionResult> Update(int id, MeasurementPropertyRequest obj)
     {
         logger.LogInformation(
             "PUT /api/measurement-properties - attempt to update measurement property: {@MeasurementPropertyRequest}",
@@ -114,14 +113,12 @@ public class MeasurementPropertyController(
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "PUT /api/measurement-properties - measurement property not found");
-            return Problem(
-                statusCode: StatusCodes.Status404NotFound,
-                title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in PUT /api/measurement-properties");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -130,7 +127,7 @@ public class MeasurementPropertyController(
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/measurement-properties/{Id} - attempt to delete measurement property", id);
         try
@@ -143,12 +140,12 @@ public class MeasurementPropertyController(
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "DELETE /api/measurement-properties/{Id} - measurement property not found", id);
-            return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in DELETE /api/measurement-properties/{Id}", id);
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 }

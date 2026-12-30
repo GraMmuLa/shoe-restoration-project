@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.MeasurementMetrics.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.MeasurementMetrics.Service;
@@ -8,8 +7,8 @@ namespace ShoeRestorationProject.Features.MeasurementMetrics;
 
 [ApiController]
 [Route("api/measurement-metrics")]
-public class MeasurementMetricController(IMeasurementMetricService service, ILogger<MeasurementMetricController> logger)
-    : ControllerBase
+public class MeasurementMetricController(IMeasurementMetricService service,
+    ILogger<MeasurementMetricController> logger) : ControllerBase
 {
     /// <summary>Retrieves all measurement metrics.</summary>
     /// <remarks>Returns every measurement metric currently available.
@@ -20,7 +19,7 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<MeasurementMetricResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<MeasurementMetricResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/measurement-metrics - request to get all measurement-metrics");
         try
@@ -46,7 +45,7 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<MeasurementMetricResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<MeasurementMetricResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/measurement-metrics/{Id} - request to get measurement-metrics by id", id);
         try
@@ -59,12 +58,12 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "GET /api/measurement-metrics/{Id} - measurement-metrics not found", id);
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in GET /api/measurement-metrics/{Id}", id);
-            return StatusCode(500, "Internal server error.");
+            return BadRequest(ex.Message);
         }
     }
 
@@ -72,7 +71,7 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] MeasurementMetricRequest measurementMetric)
+    public async Task<ActionResult> Add([FromForm] MeasurementMetricRequest measurementMetric)
     {
         logger.LogInformation(
             "POST /api/measurement-metrics - attempt to add measurement-metric: {@MeasurementMetricRequest}",
@@ -81,17 +80,17 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
         {
             var result = await service.AddAsync(measurementMetric);
             logger.LogInformation("POST /api/measurement-metrics - measurement-metric added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
             logger.LogWarning(ex, "POST /api/measurement-metrics - measurement-metric is already exists");
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in POST /api/measurement-metrics");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -99,7 +98,7 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, MeasurementMetricRequest obj)
+    public async Task<ActionResult> Update(int id, MeasurementMetricRequest obj)
     {
         logger.LogInformation(
             "PUT /api/measurement-metrics - attempt to update measurement-metric: {@MeasurementMetricRequest}", obj);
@@ -112,14 +111,12 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "PUT /api/measurement-metrics - measurement-metric not found");
-            return Problem(
-                statusCode: StatusCodes.Status404NotFound,
-                title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in PUT /api/measurement-metrics");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -128,7 +125,7 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/measurement-metrics/{Id} - attempt to delete measurement-metrics", id);
         try
@@ -141,12 +138,12 @@ public class MeasurementMetricController(IMeasurementMetricService service, ILog
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "DELETE /api/measurement-metrics/{Id} - measurement-metrics not found", id);
-            return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in DELETE /api/measurement-metrics/{Id}", id);
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 }

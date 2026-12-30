@@ -1,5 +1,4 @@
 using Moq;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.Service;
 using ShoeRestorationProject.Features.Countries.DTO;
 using ShoeRestorationProject.Common.Exceptions;
@@ -57,7 +56,7 @@ public class MockCountryService : IMockServiceSetup<CountryResponse>
         public void SetupAddAsyncThrowsBadRequestException()
         {
             _mockCountryService.Setup(service => service
-                .DeleteAsync(It.IsAny<CountryRequest>()))
+                .AddAsync(It.IsAny<CountryRequest>()))
                 .ThrowsAsync(new BadRequestException());
         }
 

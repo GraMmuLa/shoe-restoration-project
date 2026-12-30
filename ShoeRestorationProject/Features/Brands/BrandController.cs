@@ -1,7 +1,6 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Common.Exceptions;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Brands.DTO;
 using ShoeRestorationProject.Features.Brands.Service;
 using ShoeRestorationProject.Features.Roles;
@@ -23,28 +22,21 @@ public class BrandController(IBrandService service,
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<BrandResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<BrandResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/brands - request to get all brand");
-        try
+
+        var result = await service.GetAllAsync();
+        
+        if (result.Count == 0)
         {
-            var result = await service.GetAllAsync();
-            if (result.Count == 0)
-            {
-                logger.LogWarning("GET /api/brands - no brand found");
-                return NoContent();
-            }
-            logger.LogInformation("GET /api/brands - returned {Count} brand", result.Count);
-            return Ok(result);
+            logger.LogWarning("GET /api/brands - no brand found");
+            return NoContent();
         }
-        catch (Exception ex)
-        {
-            logger.LogError(ex, "Error in GET /api/brand");
-            return Problem(
-                statusCode: StatusCodes.Status500InternalServerError,
-                title: ex.Message
-            );
-        }
+        
+        logger.LogInformation("GET /api/brands - returned {Count} brand", result.Count);
+        
+        return Ok(result);
     }
 
     /// <summary>
@@ -58,21 +50,14 @@ public class BrandController(IBrandService service,
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<BrandResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<BrandResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/brands/{Id} - request to get brand by id", id);
-        try
-        {
+
             var result = await service.GetByIdAsync(id);
 
             logger.LogInformation("GET /api/brands/{Id} - brand found: {@Brand}", id, result);
             return Ok(result);
-        }
-        catch (NotFoundException ex)
-        {
-            logger.LogWarning(ex, "GET /api/brands/{Id} - brand not found", id);
-            return NotFound();
-        }
     }
 
     /// <summary>
@@ -89,25 +74,15 @@ public class BrandController(IBrandService service,
     [ProducesResponseType(409)]
     [Authorize(Roles = "Admin")]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] BrandRequest brand)
+    public async Task<ActionResult> Add([FromForm] BrandRequest brand)
     {
         logger.LogInformation("POST /api/brands - attempt to add brand: {@BrandRequest}", brand);
-        try
-        {
-            var result = await service.AddAsync(brand);
-            logger.LogInformation("POST /api/brands - brand added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync),new { id = result.Id }, result);
-        }
-        catch (UniqueObjectException ex)
-        {
-            logger.LogWarning(ex, "POST /api/brands - brand is already exists");
-            return Conflict(ex.Message);
-        }
-        catch (BadRequestException ex)
-        {
-            logger.LogWarning(ex, "POST /api/brands - bad request");
-            return BadRequest(ex.Message);
-        }
+        
+        var result = await service.AddAsync(brand);
+        
+        logger.LogInformation("POST /api/brands - brand added successfully");
+        
+        return CreatedAtAction(nameof(GetById),new { id = result.Id }, result);
     }
 
     /// <summary>
@@ -125,7 +100,7 @@ public class BrandController(IBrandService service,
     [ProducesResponseType(404)]
     [Authorize(Roles = "Admin")]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, BrandRequest obj)
+    public async Task<ActionResult> Update(int id, BrandRequest obj)
     {
         logger.LogInformation("PUT /api/brands - attempt to update brand: {@BrandRequest}", obj);
         try
@@ -159,7 +134,7 @@ public class BrandController(IBrandService service,
     [ProducesResponseType(404)]
     [Authorize(Roles = AppRoles.Admin)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/brands/{Id} - attempt to delete brand", id);
         try

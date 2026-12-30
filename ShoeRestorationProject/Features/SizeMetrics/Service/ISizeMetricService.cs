@@ -1,13 +1,9 @@
 using System;
+using ShoeRestorationProject.Common.Abstraction.Services;
 using ShoeRestorationProject.Features.SizeMetrics.DTO;
 
 namespace ShoeRestorationProject.Features.SizeMetrics.Service;
 
-public interface ISizeMetricService
+public interface ISizeMetricService : ICrudService<SizeMetricRequest, SizeMetricResponse, int>
 {
-    public Task<SizeMetricResponse> AddAsync(SizeMetricRequest requestObject);
-    public Task<SizeMetricResponse> UpdateAsync(int id, SizeMetricRequest requestObject);
-    public Task<SizeMetricResponse> DeleteAsync(int id);
-    public Task<SizeMetricResponse> GetByIdAsync(int id);
-    public Task<IList<SizeMetricResponse>> GetAllAsync();
 }

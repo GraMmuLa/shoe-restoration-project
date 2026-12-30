@@ -1,4 +1,4 @@
-namespace ShoeRestorationProject.Exceptions;
+namespace ShoeRestorationProject.Common.Exceptions;
 
 public class AuthenticationException : Exception
 {

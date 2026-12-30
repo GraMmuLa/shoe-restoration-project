@@ -1,5 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.Authentication.DTO;
 using ShoeRestorationProject.Features.Authentication.Service;
 using ShoeRestorationProject.Features.Users;
@@ -58,7 +58,7 @@ public class AuthenticationController : ControllerBase
             SetJwtCookie(registerResponseDto.JwtResponseDto.Token,
                 registerResponseDto.JwtResponseDto.ExpiresAt);
             
-            return CreatedAtAction(nameof(UserController.GetByIdAsync), 
+            return CreatedAtAction(nameof(UserController.GetById), 
                 "User", new { id = registerResponseDto.Id },
                 new { registerResponseDto.JwtResponseDto.Token,
                     registerResponseDto.JwtResponseDto.ExpiresAt });

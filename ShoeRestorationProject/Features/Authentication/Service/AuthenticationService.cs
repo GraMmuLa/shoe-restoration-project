@@ -1,12 +1,11 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.Authentication.DTO;
 using ShoeRestorationProject.Features.Jwt.Service;
 using ShoeRestorationProject.Features.Jwt.DTO;
 using ShoeRestorationProject.Features.Roles;
 using ShoeRestorationProject.Domain.Models;
 using ShoeRestorationProject.Repositories;
-using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Infrastructure.Repositories;
 
 namespace ShoeRestorationProject.Features.Authentication.Service;

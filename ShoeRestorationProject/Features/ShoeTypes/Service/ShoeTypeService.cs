@@ -1,5 +1,4 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Features.ShoeTypes.DTO;
 using ShoeRestorationProject.Common.Exceptions;
@@ -25,7 +24,10 @@ public class ShoeTypeService(IRepository<ShoeType, int> repository,
     public async Task<ShoeTypeResponse> UpdateAsync(int id, ShoeTypeRequest shoeTypeRequest)
     {
         var shoeType = await repository.GetWhenAsync(x => x.Id == id)
-                    ?? throw new NotFoundException("ShoeType is not found");
+            ?? throw new NotFoundException("ShoeType is not found");
+
+        if(await repository.ExistsWhenAsync(x=>x.Id != id && x.Name == shoeTypeRequest.Name))
+            throw new UniqueObjectException("ShoeType with this name already exists");
 
         mapper.Map(shoeTypeRequest, shoeType);
         

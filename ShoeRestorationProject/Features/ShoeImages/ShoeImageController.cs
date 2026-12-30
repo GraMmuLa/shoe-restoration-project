@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.ShoeImages.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.ShoeImages.Service;
@@ -18,7 +17,7 @@ public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageCon
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<ShoeImageResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<ShoeImageResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/shoe-images - request to get all shoe-image");
         try
@@ -44,7 +43,7 @@ public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageCon
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:guid}")]
-    public async Task<ActionResult<ShoeImageResponse>> GetByIdAsync(Guid id)
+    public async Task<ActionResult<ShoeImageResponse>> GetById(Guid id)
     {
         logger.LogInformation("GET /api/shoe-images/{Id} - request to get shoe-image by id", id);
         try
@@ -69,14 +68,14 @@ public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageCon
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] ShoeImageRequest shoeImage)
+    public async Task<ActionResult> Add([FromForm] ShoeImageRequest shoeImage)
     {
         logger.LogInformation("POST /api/shoe-images - attempt to add shoe-image: {@ShoeImageRequest}", shoeImage);
         try
         {
             var result = await service.AddAsync(shoeImage);
             logger.LogInformation("POST /api/shoe-images - shoe-image added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
@@ -94,7 +93,7 @@ public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageCon
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:guid}")]
-    public async Task<ActionResult> UpdateAsync(Guid id, ShoeImageRequest obj)
+    public async Task<ActionResult> Update(Guid id, ShoeImageRequest obj)
     {
         logger.LogInformation("PUT /api/shoe-images - attempt to update shoe-image: {@ShoeImageRequest}", obj);
         try
@@ -122,7 +121,7 @@ public class ShoeImageController(IShoeImageService service, ILogger<ShoeImageCon
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:guid}")]
-    public async Task<ActionResult> DeleteAsync(Guid id)
+    public async Task<ActionResult> Delete(Guid id)
     {
         logger.LogInformation("DELETE /api/shoe-images/{Id} - attempt to delete shoe-image", id);
         try

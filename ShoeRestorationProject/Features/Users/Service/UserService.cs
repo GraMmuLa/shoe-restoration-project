@@ -1,6 +1,6 @@
 using MapsterMapper;
+using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Domain.Models;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Jwt.Service;
 using ShoeRestorationProject.Features.Roles.Service;
 using ShoeRestorationProject.Features.Users.DTO;

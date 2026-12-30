@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SkinTypes.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.SkinTypes.Service;
@@ -19,7 +18,7 @@ namespace ShoeRestorationProject.Features.SkinTypes
         [ProducesResponseType(200)]
         [ProducesResponseType(204)]
         [HttpGet]
-        public async Task<ActionResult<IList<SkinTypeResponse>>> GetAllAsync()
+        public async Task<ActionResult<IList<SkinTypeResponse>>> GetAll()
         {
             logger.LogInformation("GET /api/skin-types - request to get all skin-type");
             try
@@ -45,7 +44,7 @@ namespace ShoeRestorationProject.Features.SkinTypes
         [ProducesResponseType(200)]
         [ProducesResponseType(404)]
         [HttpGet("{id:int}")]
-        public async Task<ActionResult<SkinTypeResponse>> GetByIdAsync(int id)
+        public async Task<ActionResult<SkinTypeResponse>> GetById(int id)
         {
             logger.LogInformation("GET /api/skin-types/{Id} - request to get skin-type by id", id);
             try
@@ -70,24 +69,24 @@ namespace ShoeRestorationProject.Features.SkinTypes
         [ProducesResponseType(400)]
         [ProducesResponseType(409)]
         [HttpPost]
-        public async Task<ActionResult> AddAsync([FromForm] SkinTypeRequest skinType)
+        public async Task<ActionResult> Add([FromForm] SkinTypeRequest skinType)
         {
             logger.LogInformation("POST /api/skin-types - attempt to add skin-type: {@SkinTypeRequest}", skinType);
             try
             {
                 var result = await service.AddAsync(skinType);
                 logger.LogInformation("POST /api/skin-types - skin-type added successfully");
-                return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+                return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
             }
             catch (UniqueObjectException ex)
             {
                 logger.LogWarning(ex, "POST /api/skin-types - skin-type is already exists");
-                return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+                return Conflict(ex.Message);
             }
             catch (Exception ex)
             {
                 logger.LogError(ex, "Error in POST /api/skin-types");
-                return BadRequest();
+                return BadRequest(ex.Message);
             }
         }
 
@@ -95,7 +94,7 @@ namespace ShoeRestorationProject.Features.SkinTypes
         [ProducesResponseType(400)]
         [ProducesResponseType(404)]
         [HttpPut("{id:int}")]
-        public async Task<ActionResult> UpdateAsync(int id, SkinTypeRequest obj)
+        public async Task<ActionResult> Update(int id, SkinTypeRequest obj)
         {
             logger.LogInformation("PUT /api/skin-types - attempt to update skin-type: {@SkinTypeRequest}", obj);
             try
@@ -123,7 +122,7 @@ namespace ShoeRestorationProject.Features.SkinTypes
         [ProducesResponseType(404)]
         [ProducesResponseType(400)]
         [HttpDelete("{id:int}")]
-        public async Task<ActionResult> DeleteAsync(int id)
+        public async Task<ActionResult> Delete(int id)
         {
             logger.LogInformation("DELETE /api/skin-types/{Id} - attempt to delete skin-type", id);
             try

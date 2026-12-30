@@ -1,5 +1,4 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.SkinTypes.DTO;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Common.Exceptions;
@@ -26,6 +25,9 @@ public class SkinTypeService(IRepository<SkinType, int> repository,
     {
         var skinType = await repository.GetWhenAsync(x => x.Id == id)
                     ?? throw new NotFoundException("SkinType is not found");
+
+        if(await repository.ExistsWhenAsync(x=>x.Id != id && x.Name == skinTypeRequest.Name))
+            throw new UniqueObjectException("SkinType with this name already exists");
 
         mapper.Map(skinTypeRequest, skinType);
         

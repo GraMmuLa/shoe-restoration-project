@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.ShoeMeasurements.DTO;
 using ShoeRestorationProject.Common.Exceptions;
 using ShoeRestorationProject.Features.ShoeMeasurements.Service;
@@ -19,7 +18,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<ShoeMeasurementResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<ShoeMeasurementResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/shoe-measurements - request to get all shoe-measurement");
         try
@@ -45,7 +44,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ShoeMeasurementResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<ShoeMeasurementResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/shoe-measurements/{Id} - request to get shoe-measurement by id", id);
         try
@@ -71,7 +70,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] ShoeMeasurementRequest shoeMeasurement)
+    public async Task<ActionResult> Add([FromForm] ShoeMeasurementRequest shoeMeasurement)
     {
         logger.LogInformation("POST /api/shoe-measurements - attempt to add shoe-measurement: {@ShoeMeasurementRequest}",
             shoeMeasurement);
@@ -79,7 +78,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
         {
             var result = await service.AddAsync(shoeMeasurement);
             logger.LogInformation("POST /api/shoe-measurements - shoe-measurement added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
@@ -97,7 +96,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, ShoeMeasurementRequest obj)
+    public async Task<ActionResult> Update(int id, ShoeMeasurementRequest obj)
     {
         logger.LogInformation(
             "PUT /api/shoe-measurements - attempt to update shoe-measurement: {@ShoeMeasurementRequest}", obj);
@@ -123,7 +122,7 @@ public class ShoeMeasurementController(IShoeMeasurementService service, ILogger<
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/shoe-measurements/{Id} - attempt to delete shoe-measurement", id);
         try

@@ -1,5 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Countries.Service;
 using ShoeRestorationProject.Features.Countries.DTO;
 using ShoeRestorationProject.Common.Exceptions;
@@ -18,7 +17,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<CountryResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<CountryResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/countries - request to get all country");
         try
@@ -44,7 +43,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<CountryResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<CountryResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/countries/{Id} - request to get country by id", id);
         try
@@ -69,14 +68,14 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] CountryRequest country)
+    public async Task<ActionResult> Add([FromForm] CountryRequest country)
     {
         logger.LogInformation("POST /api/countries - attempt to add country: {@CountryRequest}", country);
         try
         {
             var result = await service.AddAsync(country);
             logger.LogInformation("POST /api/countries - country added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
@@ -94,7 +93,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, CountryRequest obj)
+    public async Task<ActionResult> Update(int id, CountryRequest obj)
     {
         logger.LogInformation("PUT /api/countrys - attempt to update country: {@ CountryRequest}", obj);
         try
@@ -125,7 +124,7 @@ public class CountryController(ICountryService service, ILogger<CountryControlle
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/countries/{Id} - attempt to delete country", id);
         try

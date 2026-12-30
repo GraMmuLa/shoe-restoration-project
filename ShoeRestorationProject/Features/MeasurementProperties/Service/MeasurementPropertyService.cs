@@ -1,5 +1,4 @@
 using MapsterMapper;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Repositories;
 using ShoeRestorationProject.Features.MeasurementProperties.DTO;
 using ShoeRestorationProject.Common.Exceptions;
@@ -26,6 +25,9 @@ public class MeasurementPropertyService(IRepository<MeasurementProperty, int> re
     {
         var measurementProperty = await repository.GetWhenAsync(x => x.Id == id) ??
             throw new NotFoundException("MeasurementProperty is not found");
+
+        if(await repository.ExistsWhenAsync(x=>x.Id != id && x.Name == measurementPropertyRequest.Name))
+            throw new UniqueObjectException("MeasurementProperty with this name already exists");
 
         mapper.Map(measurementPropertyRequest, measurementProperty);
         

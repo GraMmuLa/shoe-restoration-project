@@ -1,6 +1,5 @@
 using Microsoft.AspNetCore.Mvc;
 using ShoeRestorationProject.Common.Exceptions;
-using ShoeRestorationProject.Exceptions;
 using ShoeRestorationProject.Features.Conditions.DTO;
 using ShoeRestorationProject.Features.Conditions.Service;
 
@@ -18,7 +17,7 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
     [ProducesResponseType(200)]
     [ProducesResponseType(204)]
     [HttpGet]
-    public async Task<ActionResult<IList<ConditionResponse>>> GetAllAsync()
+    public async Task<ActionResult<IList<ConditionResponse>>> GetAll()
     {
         logger.LogInformation("GET /api/conditions - request to get all condition");
         try
@@ -44,7 +43,7 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
     [ProducesResponseType(200)]
     [ProducesResponseType(404)]
     [HttpGet("{id:int}")]
-    public async Task<ActionResult<ConditionResponse>> GetByIdAsync(int id)
+    public async Task<ActionResult<ConditionResponse>> GetById(int id)
     {
         logger.LogInformation("GET /api/conditions/{Id} - request to get condition by id", id);
         try
@@ -56,12 +55,12 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "GET /api/conditions/{Id} - condition not found", id);
-            return Problem(statusCode: StatusCodes.Status404NotFound, title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in GET /api/conditions/{Id}", id);
-            return StatusCode(500, "Internal server error.");
+            return BadRequest(ex.Message);
         }
     }
 
@@ -69,24 +68,24 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
     [ProducesResponseType(400)]
     [ProducesResponseType(409)]
     [HttpPost]
-    public async Task<ActionResult> AddAsync([FromForm] ConditionRequest condition)
+    public async Task<ActionResult> Add([FromForm] ConditionRequest condition)
     {
         logger.LogInformation("POST /api/conditions - attempt to add condition: {@ConditionRequest}", condition);
         try
         {
             var result = await service.AddAsync(condition);
             logger.LogInformation("POST /api/conditions - condition added successfully");
-            return CreatedAtRoute(nameof(GetByIdAsync), new { id = result.Id }, result);
+            return CreatedAtAction(nameof(GetById), new { id = result.Id }, result);
         }
         catch (UniqueObjectException ex)
         {
             logger.LogWarning(ex, "POST /api/conditions - condition is already exists");
-            return Problem(statusCode: StatusCodes.Status409Conflict, title: ex.Message);
+            return Conflict(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in POST /api/conditions");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -94,7 +93,7 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
     [ProducesResponseType(400)]
     [ProducesResponseType(404)]
     [HttpPut("{id:int}")]
-    public async Task<ActionResult> UpdateAsync(int id, ConditionRequest obj)
+    public async Task<ActionResult> Update(int id, ConditionRequest obj)
     {
         logger.LogInformation("PUT /api/conditions - attempt to update condition: {@ ConditionRequest}", obj);
         try
@@ -106,14 +105,12 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "PUT /api/conditions - condition not found");
-            return Problem(
-                statusCode: StatusCodes.Status404NotFound,
-                title: ex.Message);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in PUT /api/conditions");
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 
@@ -122,7 +119,7 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
     [ProducesResponseType(404)]
     [ProducesResponseType(400)]
     [HttpDelete("{id:int}")]
-    public async Task<ActionResult> DeleteAsync(int id)
+    public async Task<ActionResult> Delete(int id)
     {
         logger.LogInformation("DELETE /api/conditions/{Id} - attempt to delete condition", id);
         try
@@ -134,12 +131,12 @@ public class ConditionController(IConditionService service, ILogger<ConditionCon
         catch (NotFoundException ex)
         {
             logger.LogWarning(ex, "DELETE /api/conditions/{Id} - condition not found", id);
-            return Problem(title: ex.Message, statusCode: StatusCodes.Status404NotFound);
+            return NotFound(ex.Message);
         }
         catch (Exception ex)
         {
             logger.LogError(ex, "Error in DELETE /api/conditions/{Id}", id);
-            return BadRequest();
+            return BadRequest(ex.Message);
         }
     }
 }

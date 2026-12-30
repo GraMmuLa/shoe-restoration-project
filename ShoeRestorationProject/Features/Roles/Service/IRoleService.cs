@@ -1,13 +1,9 @@
 using System;
+using ShoeRestorationProject.Common.Abstraction.Services;
 using ShoeRestorationProject.Features.Roles.DTO;
 
 namespace ShoeRestorationProject.Features.Roles.Service;
 
-public interface IRoleService
+public interface IRoleService : ICrudService<RoleRequest, RoleResponse, int>
 {
-    public Task<RoleResponse> AddAsync(RoleRequest requestObject);
-    public Task<RoleResponse> UpdateAsync(int id, RoleRequest requestObject);
-    public Task<RoleResponse> DeleteAsync(int id);
-    public Task<RoleResponse> GetByIdAsync(int id);
-    public Task<IList<RoleResponse>> GetAllAsync();
 }
